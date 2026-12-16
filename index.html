@@ -1,42 +1,149 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101010"><title>COMEBACK — Your New Life Starts Now</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMEBACK — Your Second Chance</title>
 <style>
-:root{--bg:#0d0d0f;--panel:#171719;--panel2:#202023;--red:#ed343d;--muted:#a4a4aa;--white:#f6f6f7;--line:#303035}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:8px 0 20px}.brand{font-size:25px;font-weight:900;letter-spacing:2px}.brand span{color:var(--red)}.muted{color:var(--muted)}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--red);color:white;font-weight:750}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.hero{padding:35px 0 24px}.eyebrow{color:var(--red);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,7vw,66px);line-height:1.02;margin:9px 0 12px;letter-spacing:-2px}.hero h1 span{color:var(--red)}.hero p{color:var(--muted);max-width:620px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.nav button{background:var(--panel);color:#ddd;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.nav button.active{background:#3a171a;border-color:#8e252b;color:#fff}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.span3{grid-column:span 3}.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}.metric{font-size:30px;font-weight:850;margin:5px 0}.red{color:var(--red)}h2{font-size:21px;margin:0 0 14px}h3{margin:0 0 6px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.field{width:100%;background:#101012;color:white;border:1px solid var(--line);border-radius:10px;padding:11px;margin:5px 0 10px}.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--red);width:18px;height:18px}.task.done span{text-decoration:line-through;color:#777}.bar{height:9px;background:#343438;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);width:0}.pill{font-size:11px;color:#ff9ba0;background:#3a171a;border-radius:99px;padding:4px 9px}.exercise{padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.hidden{display:none!important}.auth{max-width:420px;margin:65px auto}.auth .card{padding:25px}.small{font-size:12px;color:var(--muted)}footer{padding:35px 0;color:#777;text-align:center;font-size:12px}@media(max-width:760px){.span3,.span4,.span6,.span8{grid-column:span 12}.shell{padding:16px}.hero{padding-top:25px}.top{align-items:flex-start}.top .btn{padding:9px 11px}}
-</style></head>
-<body><main class="shell">
-<header class="top"><div class="brand">COME<span>BACK</span></div><div class="row"><span id="userLabel" class="muted small">YOUR PERSONAL RESET</span><button id="logoutBtn" class="btn secondary hidden">Log out</button></div></header>
-<section id="authView" class="auth"><div class="card"><div class="eyebrow">START YOUR JOURNEY</div><h1 style="font-size:34px;margin:8px 0">Welcome to <span class="red">COMEBACK</span></h1><p class="muted">A simple space for workouts, goals and daily discipline.</p><label class="small" for="nameInput">Your name</label><input class="field" id="nameInput" placeholder="Enter your name"><button class="btn" id="startBtn" style="width:100%">Enter COMEBACK →</button><p class="small">Demo profile only: this starter version saves data on this device. It does not create a secure online account yet.</p></div></section>
-<section id="appView" class="hidden">
-<div class="hero"><div class="eyebrow">NO EXCUSES. JUST PROGRESS.</div><h1 id="greeting">YOUR NEW LIFE<br><span>STARTS NOW.</span></h1><p>Small actions. Strong habits. A better version of you — one day at a time.</p></div>
-<nav class="nav"><button class="active" data-tab="dashboard">Overview</button><button data-tab="workouts">Workouts</button><button data-tab="planner">My Planner</button><button data-tab="tasks">To-do list</button></nav>
-<section id="dashboard" class="tab grid">
-<div class="card span3"><div class="muted">TASKS DONE</div><div class="metric" id="taskMetric">0/0</div><div class="small">Today's checklist</div></div>
-<div class="card span3"><div class="muted">DAILY COMPLETION</div><div class="metric red" id="percentMetric">0%</div><div class="bar"><i id="progressBar"></i></div></div>
-<div class="card span3"><div class="muted">TRAINING MODE</div><div class="metric" style="font-size:20px" id="modeMetric">Home</div><div class="small">Choose what works for you</div></div>
-<div class="card span3"><div class="muted">YOUR GOAL</div><div class="metric" style="font-size:20px" id="goalMetric">Get stronger</div><div class="small">One step at a time</div></div>
-<div class="card span6"><div class="row"><h2>Today's mission</h2><span class="pill">DAILY RESET</span></div><div id="dashTasks"></div><button class="btn secondary" data-goto="tasks">Manage tasks</button></div>
-<div class="card span6"><h2>Choose your focus</h2><label class="small">Training location</label><select id="modeSelect" class="field"><option>Home</option><option>Gym</option><option>Rest day</option></select><label class="small">Main goal</label><select id="goalSelect" class="field"><option>Get stronger</option><option>Build muscle</option><option>Lose fat</option><option>Improve fitness</option><option>Build discipline</option></select><button class="btn" id="saveFocus">Save my focus</button></div>
+:root{--bg:#090a0d;--panel:#12151b;--panel2:#191e27;--red:#ff3048;--muted:#9aa3b2;--line:#292f3a;--white:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;background:#090a0df2;backdrop-filter:blur(12px);z-index:5}
+.logo{font-weight:900;letter-spacing:3px;font-size:22px}.logo span{color:var(--red)}.tag{color:var(--muted);font-size:12px}
+.wrap{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 75px)}
+nav{padding:22px 14px;border-right:1px solid var(--line);background:#0d1015}
+nav button{display:flex;width:100%;text-align:left;background:transparent;color:#c8ced8;border:0;padding:12px 14px;border-radius:10px;margin:3px 0;cursor:pointer;font-weight:650}
+nav button:hover,nav button.active{background:#26151b;color:white}nav button.active{border-left:3px solid var(--red)}
+main{padding:clamp(18px,4vw,42px);max-width:1200px;width:100%;margin:auto}
+h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}h2{margin:0 0 14px;font-size:22px}h3{margin:0 0 8px}.muted{color:var(--muted)}.red{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat{font-size:30px;font-weight:850;margin-top:6px}.pill{display:inline-block;color:#ff9aa7;background:#35151d;border:1px solid #61202d;border-radius:99px;padding:4px 10px;font-size:12px}
+button.primary{background:var(--red);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}
+button.secondary,.smallbtn{background:#252b35;color:white;border:1px solid #3a4351;border-radius:9px;padding:9px 12px;cursor:pointer}
+input,select,textarea{width:100%;background:#0b0e13;color:white;border:1px solid #343c49;border-radius:9px;padding:11px;margin:6px 0 12px;font:inherit}
+textarea{min-height:78px;resize:vertical}label{font-size:13px;color:#c0c7d2;font-weight:650}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item input[type=checkbox]{width:auto;margin:4px 0}.item .grow{flex:1}.done{text-decoration:line-through;color:#77808e}
+.progress{height:9px;background:#2a303b;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--red);width:0}
+.hidden{display:none!important}.exercise{border:1px solid var(--line);padding:14px;border-radius:12px;background:#10141b}
+.timer{font-size:44px;font-weight:900;letter-spacing:2px;margin:12px 0}.bigemoji{font-size:34px}.hint{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:#6f7886;padding:30px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;position:sticky;top:72px;z-index:4}nav button{white-space:nowrap;width:auto;padding:9px 12px}.tag{display:none}header{padding:16px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">COME<span>BACK</span></div><div class="tag">NOT JUST FITNESS. A SECOND CHANCE FOR EVERYONE.</div></div><div class="pill">YOUR JOURNEY STARTS TODAY</div></header>
+<div class="wrap">
+<nav id="nav">
+<button class="active" data-page="overview">⌂ Overview</button>
+<button data-page="workouts">⚡ Workouts</button>
+<button data-page="study">📚 Study Centre</button>
+<button data-page="planner">▤ My Planner</button>
+<button data-page="todo">✓ To-do List</button>
+<button data-page="career">🚀 Skills & Career</button>
+<button data-page="finance">💰 Finance Tracker</button>
+<button data-page="habits">🔥 Habit Tracker</button>
+<button data-page="goals">🎯 My Comeback</button>
+<button data-page="analytics">📈 Progress</button>
+<button data-page="profile">⚙ Profile & Settings</button>
+</nav>
+<main>
+<section id="overview" class="page">
+<h1>Welcome to your <span class="red">COMEBACK.</span></h1><p class="muted">Small steps every day. Build the life you want.</p>
+<div class="grid">
+<div class="card"><div class="muted">Tasks completed</div><div class="stat" id="statTasks">0</div></div>
+<div class="card"><div class="muted">Active goals</div><div class="stat" id="statGoals">0</div></div>
+<div class="card"><div class="muted">Study minutes</div><div class="stat" id="statStudy">0</div></div>
+<div class="card"><div class="muted">Habits checked today</div><div class="stat" id="statHabits">0</div></div>
+</div>
+<div class="card"><h2>Today's mission</h2><div id="todayList" class="muted">Add tasks in To-do List to see them here.</div><div class="progress"><span id="dayProgress"></span></div><div id="dayPercent" class="hint">0% complete</div></div>
+<div class="grid"><div class="card"><h3>Choose your focus</h3><p class="muted">Fitness, education, career, money, habits or personal growth — your comeback, your rules.</p><button class="primary" onclick="showPage('goals')">Set a goal</button></div><div class="card"><h3>Daily reminder</h3><p>“You don't need a perfect day. You need a start.”</p><p class="hint">Tip: choose one important task and finish it today.</p></div></div>
 </section>
-<section id="workouts" class="tab hidden grid"><div class="card span12"><div class="eyebrow">TRAIN WITH PURPOSE</div><h2>Workout library</h2><p class="muted">Starter routines. Adjust exercises to your fitness level and stop if you feel pain.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" id="homeWorkoutBtn">Home workout</button><button class="btn secondary" id="gymWorkoutBtn">Gym workout</button></div><div id="workoutList"></div></div></section>
-<section id="planner" class="tab hidden grid"><div class="card span6"><h2>Build your own plan</h2><label class="small">Plan title</label><input class="field" id="planTitle" placeholder="e.g. Monday upper body"><label class="small">Details</label><textarea class="field" id="planDetails" rows="4" placeholder="Add exercises, sets, study goals, habits..."></textarea><button class="btn" id="addPlan">Save plan</button></div><div class="card span6"><h2>My saved plans</h2><div id="plansList" class="muted">No plans yet. Create your first one.</div></div></section>
-<section id="tasks" class="tab hidden grid"><div class="card span6"><h2>Add a task</h2><input class="field" id="taskInput" placeholder="What do you want to get done?"><button class="btn" id="addTask">+ Add task</button></div><div class="card span6"><div class="row"><h2>My checklist</h2><button class="btn secondary" id="clearDone">Clear completed</button></div><div id="allTasks"></div></div></section>
-</section><footer>COMEBACK • YOUR LIFE, YOUR RULES<br>Starter prototype — data is stored locally on this device.</footer></main>
+
+<section id="workouts" class="page hidden">
+<h1>Workout <span class="red">Centre</span></h1><p class="muted">Choose your place, level and goal. Exercise safely and adapt to your ability.</p>
+<div class="grid"><div class="card"><label>Workout location</label><select id="workLocation"><option>Home</option><option>Gym</option></select><label>Difficulty</label><select id="workLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><label>Your goal</label><select id="workGoal"><option>General fitness</option><option>Build strength</option><option>Build muscle</option><option>Improve stamina</option></select><button class="primary" onclick="loadWorkout()">Show my workout</button></div><div class="card"><div class="bigemoji">🏋️‍♂️</div><h3>Animated workout coach</h3><p class="muted">Exercise cards include simple motion illustrations and instructions. A full 3D human trainer is not included in this starter version.</p></div></div>
+<div id="workoutList" class="grid"></div>
+<div class="card hidden" id="workSession"><h2 id="sessionTitle">Exercise session</h2><div class="timer" id="workTimer">00:30</div><p id="sessionInfo" class="muted"></p><div class="row"><button class="primary" onclick="startWorkTimer()">Start / Resume</button><button class="secondary" onclick="pauseWorkTimer()">Pause</button><button class="secondary" onclick="finishExercise()">Finish</button></div></div>
+</section>
+
+<section id="study" class="page hidden">
+<h1>Study <span class="red">Centre</span></h1><p class="muted">Focus sessions, subject goals and study progress.</p>
+<div class="grid"><div class="card"><h2>Focus timer</h2><label>Subject</label><input id="studySubject" placeholder="e.g. Mathematics"><label>Session length</label><select id="studyLength"><option value="15">15 minutes</option><option value="25" selected>25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select><div class="timer" id="studyClock">25:00</div><div class="row"><button class="primary" onclick="startStudy()">Start</button><button class="secondary" onclick="pauseStudy()">Pause</button><button class="secondary" onclick="resetStudy()">Reset</button></div><p class="hint" id="studyStatus">Ready when you are.</p></div>
+<div class="card"><h2>Add study goal</h2><label>Goal</label><input id="studyGoalInput" placeholder="e.g. Finish chapter 3"><button class="primary" onclick="addStudyGoal()">Add goal</button><div id="studyGoals"></div></div></div>
+</section>
+
+<section id="planner" class="page hidden"><h1>My <span class="red">Planner</span></h1><p class="muted">Create plans for your week, projects or personal routine.</p><div class="card"><label>Plan title</label><input id="planTitle" placeholder="e.g. Monday routine"><label>Plan details</label><textarea id="planDetails" placeholder="Write your steps..."></textarea><button class="primary" onclick="addPlan()">Save plan</button></div><div id="plans" class="grid"></div></section>
+
+<section id="todo" class="page hidden"><h1>To-do <span class="red">List</span></h1><p class="muted">Turn intentions into actions.</p><div class="card"><div class="row"><input id="taskInput" placeholder="What do you need to do?"><button class="primary" onclick="addTask()">Add task</button></div><div id="tasks"></div><button class="secondary" onclick="clearDone()">Clear completed</button></div></section>
+
+<section id="career" class="page hidden"><h1>Skills & <span class="red">Career</span></h1><p class="muted">Build a skill, prepare for a job or grow a business.</p><div class="grid"><div class="card"><h3>Learning paths</h3><p>💻 Programming<br>🗣️ English & communication<br>🎨 Graphic design<br>📊 Digital marketing<br>🤝 Freelancing<br>🏢 Business skills</p><p class="hint">Add a learning target below to track your next step.</p></div><div class="card"><label>Skill or career target</label><input id="careerInput" placeholder="e.g. Learn web development"><label>Next action</label><input id="careerAction" placeholder="e.g. Complete HTML lesson 1"><button class="primary" onclick="addCareer()">Save target</button><div id="careerList"></div></div></div></section>
+
+<section id="finance" class="page hidden"><h1>Finance <span class="red">Tracker</span></h1><p class="muted">Track your own income, expenses and savings goals. This is a manual tracker, not a bank connection.</p><div class="grid"><div class="card"><label>Type</label><select id="moneyType"><option>Income</option><option>Expense</option><option>Saving</option></select><label>Amount</label><input id="moneyAmount" type="number" min="0" placeholder="0"><label>Note</label><input id="moneyNote" placeholder="e.g. transport"><button class="primary" onclick="addMoney()">Add entry</button></div><div class="card"><div class="muted">Income</div><div class="stat" id="incomeTotal">0</div><div class="muted">Expenses</div><div class="stat" id="expenseTotal">0</div><div class="muted">Savings</div><div class="stat" id="savingTotal">0</div></div></div><div class="card"><h3>Transactions</h3><div id="moneyList"></div></div></section>
+
+<section id="habits" class="page hidden"><h1>Habit <span class="red">Tracker</span></h1><p class="muted">Consistency beats motivation. Check off habits as you complete them today.</p><div class="card"><div class="row"><input id="habitInput" placeholder="Add a habit e.g. Read 10 pages"><button class="primary" onclick="addHabit()">Add habit</button></div><div id="habitList"></div><button class="secondary" onclick="resetHabits()">Reset today's checks</button></div></section>
+
+<section id="goals" class="page hidden"><h1>My <span class="red">Comeback</span></h1><p class="muted">Whatever your field, choose your next chapter.</p><div class="card"><label>Choose your field</label><select id="goalField"><option>Education</option><option>Career</option><option>Skills</option><option>Fitness</option><option>Finance</option><option>Creative</option><option>Personal growth</option><option>Sports</option><option>Business</option><option>Other</option></select><label>My goal</label><input id="goalName" placeholder="What do you want to achieve?"><label>Why does it matter? (optional)</label><textarea id="goalWhy" placeholder="Your reason..."></textarea><button class="primary" onclick="addGoal()">Create my goal</button></div><div id="goalList" class="grid"></div></section>
+
+<section id="analytics" class="page hidden"><h1>Progress & <span class="red">Analytics</span></h1><p class="muted">A simple overview of the progress saved in this browser.</p><div class="grid" id="analyticsCards"></div><div class="card"><h3>Your reminder</h3><p>Progress is not a competition. Compare yourself with who you were yesterday.</p></div></section>
+
+<section id="profile" class="page hidden"><h1>Profile & <span class="red">Settings</span></h1><div class="card"><label>Your display name</label><input id="userName" placeholder="Enter your name"><button class="primary" onclick="saveName()">Save name</button><p id="nameStatus" class="hint"></p><hr style="border-color:var(--line);margin:22px 0"><h3>Data & privacy</h3><p class="muted">This demo saves information in this browser using local storage. It does not yet have secure accounts, cloud sync or cross-device backup. Avoid entering sensitive financial or personal information.</p><button class="secondary" onclick="exportData()">Export my data (JSON)</button> <button class="secondary" onclick="if(confirm('Delete all COMEBACK data from this browser?')){localStorage.removeItem('comeback_v1');location.reload()}">Reset all app data</button></div></section>
+</main></div>
+<footer>COMEBACK • Not just a fitness app. A second chance for everyone.</footer>
 <script>
-const $=id=>document.getElementById(id);let state={name:localStorage.cbName||'',tasks:JSON.parse(localStorage.cbTasks||'[]'),plans:JSON.parse(localStorage.cbPlans||'[]'),mode:localStorage.cbMode||'Home',goal:localStorage.cbGoal||'Get stronger'};
-if(!state.tasks.length)state.tasks=[{text:'Complete a workout',done:false},{text:'Drink enough water',done:false},{text:'Work on one personal goal',done:false}];
-function save(){localStorage.cbTasks=JSON.stringify(state.tasks);localStorage.cbPlans=JSON.stringify(state.plans);localStorage.cbMode=state.mode;localStorage.cbGoal=state.goal;}
-function enter(){if(!state.name){state.name=$('nameInput').value.trim();if(!state.name)return alert('Please enter your name.');localStorage.cbName=state.name} $('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('userLabel').textContent='WELCOME, '+state.name.toUpperCase();$('greeting').innerHTML='LET’S MAKE<br><span>TODAY COUNT.</span>';render();}
-$('startBtn').onclick=enter;$('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});$('logoutBtn').onclick=()=>{ $('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');};
-function renderTasks(){let done=state.tasks.filter(t=>t.done).length,pct=state.tasks.length?Math.round(done/state.tasks.length*100):0;$('taskMetric').textContent=done+'/'+state.tasks.length;$('percentMetric').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('dashTasks').innerHTML=state.tasks.slice(0,4).map((t,i)=>taskHTML(t,i)).join('')||'<p class="muted">No tasks yet.</p>';$('allTasks').innerHTML=state.tasks.map((t,i)=>taskHTML(t,i)).join('')||'<p class="muted">No tasks yet.</p>';}
-function taskHTML(t,i){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i},this.checked)"><span>${escapeHtml(t.text)}</span></div>`}
-window.toggleTask=(i,v)=>{state.tasks[i].done=v;save();renderTasks()};function addTask(){let v=$('taskInput').value.trim();if(!v)return;state.tasks.push({text:v,done:false});$('taskInput').value='';save();renderTasks()}$('addTask').onclick=addTask;$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});$('clearDone').onclick=()=>{state.tasks=state.tasks.filter(t=>!t.done);save();renderTasks()};
-$('saveFocus').onclick=()=>{state.mode=$('modeSelect').value;state.goal=$('goalSelect').value;save();renderFocus()};function renderFocus(){$('modeMetric').textContent=state.mode;$('goalMetric').textContent=state.goal;$('modeSelect').value=state.mode;$('goalSelect').value=state.goal;}
-const routines={home:[['Warm-up','March in place — 3 minutes'],['Squats','2 sets × 10 reps'],['Wall or knee push-ups','2 sets × 8 reps'],['Glute bridges','2 sets × 12 reps'],['Plank','2 × 15–20 seconds'],['Cool-down','Gentle stretching — 3 minutes']],gym:[['Warm-up','Easy treadmill or cycle — 5 minutes'],['Leg press','2 sets × 10 reps'],['Chest press machine','2 sets × 10 reps'],['Lat pulldown','2 sets × 10 reps'],['Seated row','2 sets × 10 reps'],['Cool-down','Gentle stretching — 5 minutes']]};function showWorkout(type){$('workoutList').innerHTML=routines[type].map(x=>`<div class="exercise"><b>${x[0]}</b><div class="muted">${x[1]}</div></div>`).join('')+'<p class="small">Beginner sample only. Use comfortable resistance, learn correct form and seek qualified guidance when needed.</p>'}$('homeWorkoutBtn').onclick=()=>showWorkout('home');$('gymWorkoutBtn').onclick=()=>showWorkout('gym');
-$('addPlan').onclick=()=>{let title=$('planTitle').value.trim(),details=$('planDetails').value.trim();if(!title)return alert('Add a plan title first.');state.plans.push({title,details});$('planTitle').value='';$('planDetails').value='';save();renderPlans()};function renderPlans(){$('plansList').innerHTML=state.plans.length?state.plans.map((p,i)=>`<div class="exercise"><div class="row"><b>${escapeHtml(p.title)}</b><button class="btn secondary" onclick="deletePlan(${i})">Delete</button></div><div class="muted">${escapeHtml(p.details).replace(/\n/g,'<br>')}</div></div>`).join(''):'<p class="muted">No plans yet. Create your first one.</p>'}window.deletePlan=i=>{state.plans.splice(i,1);save();renderPlans()};
-function render(){renderTasks();renderFocus();renderPlans();showWorkout('home')};function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>document.querySelector(`[data-tab="${b.dataset.goto}"]`).click());
-if(state.name){$('nameInput').value=state.name;enter()}else render();
-</script></body></html>
+const defaults={tasks:[],plans:[],studyGoals:[],studyMinutes:0,goals:[],career:[],money:[],habits:[],name:""};
+let data={...defaults,...JSON.parse(localStorage.getItem('comeback_v1')||'{}')};
+function save(){localStorage.setItem('comeback_v1',JSON.stringify(data));renderAll()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));renderAll()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function addTask(){let v=taskInput.value.trim();if(!v)return;data.tasks.push({text:v,done:false});taskInput.value='';save()}
+function toggleTask(i){data.tasks[i].done=!data.tasks[i].done;save()}
+function clearDone(){data.tasks=data.tasks.filter(t=>!t.done);save()}
+function addPlan(){let t=planTitle.value.trim(),d=planDetails.value.trim();if(!t)return;data.plans.push({t,d});planTitle.value=planDetails.value='';save()}
+function addStudyGoal(){let v=studyGoalInput.value.trim();if(!v)return;data.studyGoals.push({text:v,done:false});studyGoalInput.value='';save()}
+function toggleStudyGoal(i){data.studyGoals[i].done=!data.studyGoals[i].done;save()}
+function addGoal(){let n=goalName.value.trim();if(!n)return;data.goals.push({field:goalField.value,name:n,why:goalWhy.value,done:false});goalName.value=goalWhy.value='';save()}
+function toggleGoal(i){data.goals[i].done=!data.goals[i].done;save()}
+function addCareer(){let n=careerInput.value.trim();if(!n)return;data.career.push({name:n,action:careerAction.value,done:false});careerInput.value=careerAction.value='';save()}
+function toggleCareer(i){data.career[i].done=!data.career[i].done;save()}
+function addMoney(){let a=Number(moneyAmount.value);if(!a||a<0)return;data.money.push({type:moneyType.value,amount:a,note:moneyNote.value});moneyAmount.value=moneyNote.value='';save()}
+function addHabit(){let v=habitInput.value.trim();if(!v)return;data.habits.push({text:v,done:false});habitInput.value='';save()}
+function toggleHabit(i){data.habits[i].done=!data.habits[i].done;save()}
+function resetHabits(){data.habits.forEach(h=>h.done=false);save()}
+function saveName(){data.name=userName.value.trim();save();nameStatus.textContent='Name saved on this device.'}
+function renderAll(){
+tasks.innerHTML=data.tasks.map((t,i)=>`<div class="item"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><div class="grow ${t.done?'done':''}">${esc(t.text)}</div></div>`).join('')||'<p class="muted">No tasks yet.</p>';
+todayList.innerHTML=data.tasks.slice(0,5).map(t=>`<div class="item"><span>${t.done?'✅':'◯'}</span><span class="${t.done?'done':''}">${esc(t.text)}</span></div>`).join('')||'Add tasks in To-do List to see them here.';
+let done=data.tasks.filter(t=>t.done).length, pct=data.tasks.length?Math.round(done/data.tasks.length*100):0;dayProgress.style.width=pct+'%';dayPercent.textContent=pct+'% complete';
+statTasks.textContent=done;statGoals.textContent=data.goals.filter(g=>!g.done).length;statStudy.textContent=data.studyMinutes;statHabits.textContent=data.habits.filter(h=>h.done).length;
+plans.innerHTML=data.plans.map((p,i)=>`<div class="card"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><button class="secondary" onclick="data.plans.splice(${i},1);save()">Delete</button></div>`).join('')||'<p class="muted">No plans saved.</p>';
+studyGoals.innerHTML=data.studyGoals.map((g,i)=>`<div class="item"><input type="checkbox" ${g.done?'checked':''} onchange="toggleStudyGoal(${i})"><span class="${g.done?'done':''}">${esc(g.text)}</span></div>`).join('');
+goalList.innerHTML=data.goals.map((g,i)=>`<div class="card"><span class="pill">${esc(g.field)}</span><h3>${esc(g.name)}</h3><p class="muted">${esc(g.why)}</p><div class="item"><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal(${i})"><span>${g.done?'Completed':'Mark as completed'}</span></div></div>`).join('')||'<p class="muted">Your goals will appear here.</p>';
+careerList.innerHTML=data.career.map((c,i)=>`<div class="item"><input type="checkbox" ${c.done?'checked':''} onchange="toggleCareer(${i})"><div class="grow"><b>${esc(c.name)}</b><div class="hint">${esc(c.action)}</div></div></div>`).join('');
+let sums={Income:0,Expense:0,Saving:0};data.money.forEach(m=>sums[m.type]+=m.amount);incomeTotal.textContent=sums.Income.toLocaleString();expenseTotal.textContent=sums.Expense.toLocaleString();savingTotal.textContent=sums.Saving.toLocaleString();
+moneyList.innerHTML=data.money.map(m=>`<div class="item"><div class="grow"><b>${esc(m.type)}</b> — ${esc(m.note)}</div><b>${m.amount.toLocaleString()}</b></div>`).join('')||'<p class="muted">No entries yet.</p>';
+habitList.innerHTML=data.habits.map((h,i)=>`<div class="item"><input type="checkbox" ${h.done?'checked':''} onchange="toggleHabit(${i})"><span class="${h.done?'done':''}">${esc(h.text)}</span></div>`).join('')||'<p class="muted">Add your first habit.</p>';
+analyticsCards.innerHTML=[['Tasks completed',done],['Goals completed',data.goals.filter(g=>g.done).length],['Study minutes',data.studyMinutes],['Plans created',data.plans.length],['Career targets',data.career.length],['Habits completed today',data.habits.filter(h=>h.done).length]].map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="stat">${x[1]}</div></div>`).join('');
+if(document.activeElement!==userName)userName.value=data.name||'';
+}
+let studyRemaining=25*60,studyInterval=null;
+function updateStudyClock(){studyClock.textContent=String(Math.floor(studyRemaining/60)).padStart(2,'0')+':'+String(studyRemaining%60).padStart(2,'0')}
+studyLength.addEventListener('change',()=>{pauseStudy();studyRemaining=Number(studyLength.value)*60;updateStudyClock()});
+function startStudy(){if(studyInterval)return;studyStatus.textContent='Focus session running.';studyInterval=setInterval(()=>{studyRemaining--;updateStudyClock();if(studyRemaining<=0){pauseStudy();data.studyMinutes+=Number(studyLength.value);save();studyStatus.textContent='Session complete. Great work!'}},1000)}
+function pauseStudy(){clearInterval(studyInterval);studyInterval=null;if(studyStatus)studyStatus.textContent='Paused.'}
+function resetStudy(){pauseStudy();studyRemaining=Number(studyLength.value)*60;updateStudyClock();studyStatus.textContent='Timer reset.'}
+let workInterval=null,workRemaining=30,workIndex=0;
+const workouts={
+Home:{Beginner:[['Wall push-ups','2 sets × 8 reps','Stand facing a wall, place hands on it and bend elbows slowly.'],['Bodyweight squats','2 sets × 8 reps','Sit hips back, keep chest lifted and stand up.'],['March in place','2 sets × 30 sec','March gently, lifting knees at a comfortable height.']],Intermediate:[['Push-ups','3 sets × 8 reps','Keep your body in a straight line; use knees if needed.'],['Squats','3 sets × 12 reps','Lower with control, then stand tall.'],['Plank','3 sets × 20 sec','Keep shoulders over elbows and brace your core.']],Advanced:[['Push-ups','4 sets × 15 reps','Maintain a stable body line.'],['Reverse lunges','4 sets × 12 reps','Step back and lower both knees with control.'],['Plank','4 sets × 45 sec','Keep hips level and breathe steadily.']]},
+Gym:{Beginner:[['Treadmill walk','5 min','Walk at a comfortable pace.'],['Chest press machine','2 sets × 10 reps','Set seat safely and press with controlled movement.'],['Lat pulldown','2 sets × 10 reps','Pull bar toward upper chest without swinging.']],Intermediate:[['Goblet squat','3 sets × 10 reps','Hold a light dumbbell close to chest.'],['Chest press','3 sets × 10 reps','Use a manageable weight and controlled range.'],['Seated row','3 sets × 12 reps','Pull handles toward torso, squeeze shoulder blades.']],Advanced:[['Squat','4 sets × 6 reps','Use appropriate load and safe technique.'],['Bench press','4 sets × 8 reps','Use a spotter and controlled movement.'],['Lat pulldown','4 sets × 10 reps','Avoid leaning or swinging.']]}}
+function loadWorkout(){let loc=workLocation.value,lev=workLevel.value;let arr=workouts[loc][lev];workoutList.innerHTML=arr.map((e,i)=>`<div class="exercise"><div class="bigemoji">🏃‍♂️</div><h3>${e[0]}</h3><span class="pill">${e[1]}</span><p class="muted">${e[2]}</p><button class="primary" onclick="openExercise(${i},'${e[0].replace(/'/g,"")}','${e[1]}')">Start exercise</button></div>`).join('')}
+function openExercise(i,n,info){pauseWorkTimer();workIndex=i;workRemaining=30;workSession.classList.remove('hidden');sessionTitle.textContent=n;sessionInfo.textContent=info+' • Suggested timer: 30 seconds';updateWorkClock();workSession.scrollIntoView({behavior:'smooth'})}
+function updateWorkClock(){workTimer.textContent='00:'+String(workRemaining).padStart(2,'0')}
+function startWorkTimer(){if(workInterval)return;workInterval=setInterval(()=>{workRemaining--;updateWorkClock();if(workRemaining<=0)pauseWorkTimer()},1000)}
+function pauseWorkTimer(){clearInterval(workInterval);workInterval=null}
+function finishExercise(){pauseWorkTimer();workSession.classList.add('hidden')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='comeback-data.json';a.click();URL.revokeObjectURL(url)}
+renderAll();updateStudyClock();loadWorkout();
+</script>
+</body></html>
