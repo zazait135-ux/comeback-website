@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COMEBACK — Your Second Chance</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#09090e;--panel:#15151e;--line:#30303c;--red:#ed2939;--txt:#f5f5f7;--muted:#a5a5b2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,Arial}
+header{padding:14px 20px;background:#101016;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:3}
+.brand-logo{display:block;width:min(210px,42vw);height:82px;object-fit:contain;object-position:left center}.brand-tagline{display:block;color:var(--muted);font-size:12px}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}.logo b{color:var(--red)}.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 60px)}
+aside{padding:14px;background:#0d0d13;border-right:1px solid var(--line)}nav{display:grid;gap:5px}nav button{text-align:left;background:transparent;border:1px solid transparent;color:var(--txt);padding:10px;border-radius:9px;cursor:pointer}nav button.active,button:hover{border-color:var(--red);background:#35131a}
+main{padding:22px;max-width:1450px;width:100%;margin:auto}.page{display:none}.page.active{display:block}.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:14px}.hero{background:linear-gradient(120deg,#35121b,#17141d)}h1{margin:0 0 12px;font-size:clamp(25px,4vw,40px)}h2,h3{margin:0 0 10px}.muted,small{color:var(--muted)}.red{color:#ff5969}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{font-size:28px;font-weight:800}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.field{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#20202a;color:var(--txt);cursor:pointer}.primary{background:var(--red);border-color:var(--red);font-weight:700}.delete-btn{background:#35131a;border-color:#a92334;color:#ff8792;font-weight:700}.field{cursor:text;max-width:100%}input.field,textarea.field{width:100%;margin:5px 0}select.field{cursor:pointer;width:auto}.item{padding:10px;margin:7px 0;border:1px solid var(--line);border-radius:9px;background:#101018}.item small{display:block}.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:20px}.bar{height:8px;background:#333;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--red)}.exercise{padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise small{display:block}.timer{font-size:30px;font-weight:800}.note{font-size:12px;color:var(--muted)}footer{text-align:center;padding:22px;color:var(--muted)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);overflow:auto}nav{display:flex;width:max-content}nav button{white-space:nowrap}main{padding:13px}}
+
+.demo-overlay{position:fixed;inset:0;background:#000c;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+.demo-box{width:min(720px,100%);background:#171720;border:1px solid #8f2633;border-radius:18px;padding:18px;box-shadow:0 18px 60px #000}
+.demo-stage{height:270px;background:radial-gradient(circle at 50% 35%,#35202a,#0d0d13 70%);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.demo-figure{width:220px;height:230px;overflow:visible}
+.demo-figure .bodypart{stroke:#ff5365;stroke-width:10;stroke-linecap:round;fill:none}
+.demo-figure .joint{fill:#f4d6d9;stroke:#ff5365;stroke-width:3}
+.demo-figure.squat{animation:squatMove 2.2s ease-in-out infinite}
+.demo-figure.push{animation:pushMove 2s ease-in-out infinite}
+.demo-figure.curl{animation:curlMove 1.8s ease-in-out infinite}
+.demo-figure.plank{animation:plankMove 2.4s ease-in-out infinite}
+.demo-figure.run{animation:runMove .75s ease-in-out infinite alternate}
+.demo-figure.generic{animation:genericMove 2s ease-in-out infinite}
+@keyframes squatMove{0%,100%{transform:translateY(-4px) rotate(0)}50%{transform:translateY(20px) rotate(5deg)}}
+@keyframes pushMove{0%,100%{transform:translateY(9px) rotate(0)}50%{transform:translateY(-7px) rotate(-3deg)}}
+@keyframes curlMove{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
+@keyframes plankMove{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(3px) rotate(1deg)}}
+@keyframes runMove{from{transform:translateX(-8px) rotate(-8deg)}to{transform:translateX(8px) rotate(8deg)}}
+@keyframes genericMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.demo-steps{color:#ddd;font-size:14px;margin:12px 0}.demo-steps li{margin:5px 0}
+@media(prefers-reduced-motion:reduce){.demo-figure{animation:none!important}}
+</style></head><body>
+<header><div><img class="brand-logo" src="comeback-logo.png" alt="COMEBACK — Your Second Chance for Everyone"><small class="brand-tagline">Not just a fitness app. A second chance for everyone.</small></div><button onclick="backup()">Export backup</button></header>
+<div class="layout"><aside><nav id="nav">
+<button class="active" data-page="dashboard">⌂ Dashboard</button><button data-page="workouts">💪 Workouts</button><button data-page="study">📚 Study Centre</button><button data-page="planner">🗓 My Planner</button><button data-page="todo">✓ To-do List</button><button data-page="career">🚀 Career</button><button data-page="skills">🧠 Skills</button><button data-page="finance">💰 Finance</button><button data-page="habits">🔥 Habits</button><button data-page="goals">🎯 My Comeback</button><button data-page="progress">📈 Progress</button><button data-page="profile">⚙ Profile & Settings</button>
+</nav></aside><main>
+<section id="dashboard" class="page active"><div class="hero"><span class="pill">90-DAY CHALLENGE</span><h1>Build your <span class="red">COMEBACK.</span></h1><p>Train your body, sharpen your mind, build skills, manage money and make progress every day.</p><button class="primary" onclick="show('workouts')">Start training</button></div><div class="grid"><div class="card">Workout sessions<div class="metric" id="dWorkout">0</div></div><div class="card">Study minutes<div class="metric" id="dStudy">0</div></div><div class="card">Tasks completed<div class="metric" id="dTasks">0</div></div><div class="card">Challenge day<div class="metric" id="dDay">1 / 90</div><div class="bar"><span id="dBar" style="width:1%"></span></div></div></div><div class="card"><h3>Today's reminder</h3>Consistency beats intensity. Train smart, study with focus and recover properly.</div></section>
+<section id="workouts" class="page"><div class="hero"><span class="pill">ADVANCED • HOME + GYM</span><h1>90-Day Athletic Body + Stamina</h1><p>Days 1–30 Foundation & Conditioning • Days 31–60 Strength & Power • Days 61–90 Performance. Warm up 5–10 minutes, cool down, sleep and recover. Scale volume to your ability.</p><div class="row"><button class="primary" onclick="logWorkout()">Log today's workout</button><button onclick="restTimer()">60-second rest timer</button><b id="rest" class="red"></b></div></div>
+<div class="card"><h3>Weekly split</h3><div class="grid" id="split"></div><small>Sunday is recovery. These are training themes, not instructions to perform every exercise every day.</small></div>
+<div class="card"><h3>Exercise library</h3><div class="row"><select class="field" id="body" onchange="renderExercises()"><option value="">All body parts</option></select><select class="field" id="place" onchange="renderExercises()"><option value="">Home + Gym</option><option>Home</option><option>Gym</option><option>Both</option></select><input class="field" id="search" placeholder="Search exercise or muscle" oninput="renderExercises()"></div><div id="exerciseList"></div><small>Expandable starter library: it covers many established movements, not literally every exercise variation in the world. Check technique and choose safe progressions.</small></div>
+<div class="card"><h3>Anime coach settings</h3><div class="row"><select class="field" id="coachStyle"><option>Original COMEBACK anime</option><option>Japanese 2D anime</option><option>Realistic 3D anime</option></select><select class="field" id="coachGender"><option>Male coach</option><option>Female coach</option></select></div><p>Coach guidance: choose an exercise and press “Watch animated demo” to see an illustrative 2D movement animation and step-by-step form cues. Select coach style and gender as preferences; the current demo character is a simple 2D illustration.</p></div></section>
+<section id="study" class="page"><h1>Study Centre</h1><div class="grid"><div class="card"><h3>Focus timer</h3><select class="field" id="studyMinutes"><option>15</option><option selected>25</option><option>30</option><option>45</option><option>60</option></select><div class="timer" id="clock">25:00</div><button class="primary" onclick="studyStart()">Start</button> <button onclick="studyPause()">Pause</button> <button onclick="studyReset()">Reset</button></div><div class="card"><h3>Study goal</h3><input class="field" id="studyGoal" placeholder="e.g. Complete chapter 3"><button onclick="saveStudyGoal()">Save</button><p id="studyGoalShow"></p></div></div><div class="card"><h3>Learning log</h3><input class="field" id="studyNote" placeholder="What did you learn?"><button onclick="addStudy()">Add entry</button><div id="studyNotes"></div></div></section>
+<section id="planner" class="page"><h1>My Planner</h1><div class="card"><input class="field" type="date" id="planDate"><input class="field" id="planText" placeholder="Plan / appointment"><button class="primary" onclick="addPlan()">Add plan</button><div id="plans"></div></div></section>
+<section id="todo" class="page"><h1>To-do List</h1><div class="card"><input class="field" id="todoText" placeholder="Add a task"><button class="primary" onclick="addTodo()">Add task</button><div id="todos"></div></div></section>
+<section id="career" class="page"><h1>Career Builder</h1><div class="card"><input class="field" id="careerTarget" placeholder="Career / target role"><textarea class="field" id="careerRoadmap" rows="4" placeholder="Milestones, portfolio, applications..."></textarea><button onclick="saveCareer()">Save roadmap</button></div><div class="card"><h3>Job application tracker</h3><input class="field" id="jobTitle" placeholder="Company / role"><select class="field" id="jobStatus"><option>Interested</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select><button onclick="addJob()">Add application</button><div id="jobs"></div></div></section>
+<section id="skills" class="page"><h1>Skills Development</h1><div class="card"><input class="field" id="skillName" placeholder="Skill to learn"><input class="field" id="skillHours" type="number" min="0" placeholder="Weekly practice hours"><button onclick="addSkill()">Add skill</button><div id="skillList"></div></div></section>
+<section id="finance" class="page"><h1>Finance Tracker</h1><div class="grid"><div class="card"><input class="field" id="moneyDesc" placeholder="Description"><input class="field" id="moneyAmount" type="number" min="0" placeholder="Amount"><select class="field" id="moneyType"><option>Income</option><option>Expense</option></select><button onclick="addMoney()">Save transaction</button></div><div class="card">Balance<div class="metric" id="balance">0</div><small id="moneySummary"></small></div></div><div class="card" id="transactions"></div></section>
+<section id="habits" class="page"><h1>Habit Tracker</h1><div class="card"><input class="field" id="habitName" placeholder="New habit"><button onclick="addHabit()">Add habit</button><div id="habitList"></div></div></section>
+<section id="goals" class="page"><h1>My Comeback — Goals</h1><div class="card"><input class="field" id="goalName" placeholder="Your goal"><select class="field" id="goalCategory"><option>Fitness</option><option>Education</option><option>Career</option><option>Skills</option><option>Finance</option><option>Creative</option><option>Personal growth</option><option>Sports</option><option>Business</option><option>Other</option></select><input class="field" type="date" id="goalDate"><button onclick="addGoal()">Add goal</button><div id="goalList"></div></div></section>
+<section id="progress" class="page"><h1>Progress & Analytics</h1><div class="grid" id="analytics"></div><div class="card"><h3>Weekly reflection</h3><textarea class="field" id="reflection" rows="4" placeholder="What went well? What will you improve?"></textarea><button onclick="saveReflection()">Save reflection</button><p id="reflectionShow"></p></div></section>
+<section id="profile" class="page"><h1>Profile & Settings</h1><div class="card"><label>Name</label><input class="field" id="userName" placeholder="Display name"><label>Challenge start date</label><input class="field" type="date" id="startDate"><label>Training location</label><select class="field" id="location"><option>Both Home and Gym</option><option>Home</option><option>Gym</option></select><label>Level</label><select class="field" id="level"><option>Advanced</option><option>Intermediate</option><option>Beginner</option></select><button class="primary" onclick="saveProfile()">Save settings</button> <button onclick="clearData()">Reset local data</button><p class="note">Data is stored in this browser on this device. Export a backup before clearing browser data. This version has no account login or cloud sync.</p></div></section>
+</main></div><footer>COMEBACK • Your comeback starts with today's action.</footer>
+<script>
+const $=id=>document.getElementById(id);let db=JSON.parse(localStorage.getItem('comebackData')||'{}');
+const init={workouts:0,study:0,tasks:[],plans:[],studyNotes:[],jobs:[],skills:[],money:[],habits:[],habitChecks:{},goals:[],reflection:'',profile:{}};
+db={...init,...db};function save(){localStorage.setItem('comebackData',JSON.stringify(db));dashboard();renderAll()}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
+$('nav').onclick=e=>{let b=e.target.closest('[data-page]');if(b)show(b.dataset.page)};
+const weekly=[['Monday','Chest • shoulders • triceps • core'],['Tuesday','Back • biceps • aerobic conditioning'],['Wednesday','Quads • hamstrings • glutes • calves'],['Thursday','Speed • agility • full-body power'],['Friday','Upper strength • core'],['Saturday','Conditioning • stamina • mobility'],['Sunday','Rest • recovery • stretching']];
+$('split').innerHTML=weekly.map(x=>`<div class="card"><b>${x[0]}</b><br><small>${x[1]}</small></div>`).join('');
+const library={
+'Chest':'Push-up;Incline push-up;Decline push-up;Wide push-up;Diamond push-up;Archer push-up;Dumbbell bench press;Barbell bench press;Incline dumbbell press;Incline barbell press;Decline bench press;Cable chest fly;Pec deck;Chest dip',
+'Back':'Pull-up;Chin-up;Inverted row;One-arm dumbbell row;Bent-over barbell row;Lat pulldown;Seated cable row;Chest-supported row;T-bar row;Straight-arm pulldown;Deadlift;Rack pull;Back extension',
+'Shoulders':'Pike push-up;Handstand push-up;Dumbbell shoulder press;Barbell overhead press;Arnold press;Lateral raise;Cable lateral raise;Front raise;Reverse fly;Face pull;Upright row',
+'Biceps':'Dumbbell curl;Barbell curl;Hammer curl;Preacher curl;Incline curl;Cable curl;Concentration curl;Reverse curl;Chin-up',
+'Triceps':'Close-grip push-up;Bench dip;Parallel-bar dip;Cable pushdown;Overhead extension;Skull crusher;Close-grip bench press;Kickback',
+'Forearms':'Wrist curl;Reverse wrist curl;Farmer carry;Dead hang;Plate pinch;Wrist roller;Reverse curl',
+'Traps':'Dumbbell shrug;Barbell shrug;Farmer carry;Face pull;Rack pull',
+'Neck':'Gentle neck flexion isometric;Gentle neck extension isometric;Lateral neck isometric;Controlled neck mobility',
+'Upper abs':'Crunch;Cable crunch;Decline crunch;Sit-up;Machine crunch',
+'Lower abs':'Reverse crunch;Hanging knee raise;Hanging leg raise;Lying leg raise;Dead bug;Flutter kick',
+'Obliques':'Side plank;Bicycle crunch;Russian twist;Cable woodchop;Pallof press;Side bend',
+'Deep core':'Plank;RKC plank;Bird dog;Hollow hold;Ab wheel rollout;Bear crawl',
+'Lower back':'Bird dog;Back extension;Superman;Good morning;Hip hinge drill',
+'Quads':'Bodyweight squat;Goblet squat;Barbell back squat;Front squat;Leg press;Bulgarian split squat;Step-up;Leg extension;Walking lunge;Hack squat',
+'Hamstrings':'Romanian deadlift;Leg curl;Nordic curl;Good morning;Single-leg RDL;Glute-ham raise',
+'Glutes':'Glute bridge;Hip thrust;Barbell hip thrust;Cable kickback;Step-up;Split squat;Frog pump;Sumo deadlift',
+'Calves':'Standing calf raise;Seated calf raise;Single-leg calf raise;Donkey calf raise;Tibialis raise',
+'Adductors / inner thigh':'Copenhagen plank;Adductor machine;Side lunge;Cossack squat',
+'Abductors / outer thigh':'Band lateral walk;Hip abduction machine;Clamshell;Cable hip abduction',
+'Hip flexors':'Hanging knee raise;Standing knee drive;Banded march;Lying hip flexor raise',
+'Ankles':'Ankle circles;Knee-to-wall ankle rocks;Calf eccentric;Tibialis raise',
+'Running / endurance':'Easy run;Tempo run;Long slow distance;Incline walk;Cycling;Rowing;Swimming;Jump rope',
+'Sprint':'Acceleration sprint;Hill sprint;Flying sprint;Shuttle sprint',
+'Jump / power':'Squat jump;Box jump;Broad jump;Pogo jumps;Skater jump;Medicine-ball slam',
+'Speed / agility':'Ladder drills;Cone shuttle;5-10-5 drill;Lateral shuffle;High knees;Carioca drill',
+'Balance / coordination':'Single-leg balance;Single-leg RDL reach;Bosu balance;Jump-rope coordination;Heel-to-toe walk',
+'Mobility / flexibility':'World greatest stretch;Hip flexor stretch;Thoracic rotation;Hamstring stretch;Band shoulder mobility;Deep squat hold',
+'Recovery / stretching':'Child pose;Couch stretch;Cat-cow;Foam rolling;Diaphragmatic breathing;Gentle walking'
+};
+const homeNames=/push-up|plank|crunch|sit-up|dead bug|bird dog|squat|lunge|glute bridge|step-up|jump rope|run|sprint|stretch|mobility|superman|hollow hold|flutter kick|bear crawl|calf raise|ankle|side plank|clamshell|copenhagen|pogo|broad jump|skater jump|high knees|single-leg balance|heel-to-toe/i;
+const gymNames=/barbell|cable|machine|pec deck|lat pulldown|leg press|leg extension|leg curl|hack squat|t-bar|rack pull|smith|adductor machine|hip abduction/i;
+let exercises=[];Object.entries(library).forEach(([group,list])=>list.split(';').forEach(name=>{let place=gymNames.test(name)?'Gym':homeNames.test(name)?'Both':'Both';exercises.push({group,name,place})}));
+Object.keys(library).forEach(g=>$('body').add(new Option(g,g)));
+function renderExercises(){let g=$('body').value,p=$('place').value,q=$('search').value.toLowerCase();let a=exercises.filter(x=>(!g||x.group===g)&&(!p||p==='Both'||x.place===p||x.place==='Both')&&(x.name.toLowerCase().includes(q)||x.group.toLowerCase().includes(q)));$('exerciseList').innerHTML=a.map(x=>`<div class="exercise"><b>${x.name}</b> <span class="pill">${x.group}</span><small>${x.place==='Gym'?'Gym equipment may be required':'Home or gym variation'} • 2–4 sets • 6–15 reps (adapt to goal) • 60–120 sec rest</small><small>Form: use controlled range, brace your trunk, avoid momentum. Warm up first; stop for sharp pain.</small><button class="primary" onclick="showDemo(decodeURIComponent('${encodeURIComponent(x.name)}'),decodeURIComponent('${encodeURIComponent(x.group)}'))">▶ Watch animated demo</button></div>`).join('')||'<p class="muted">No matching exercises.</p>'}
+
+function showDemo(name,group){
+ const n=name.toLowerCase(),g=group.toLowerCase();
+ let mode='generic',steps=['Start in a stable position and brace your core.','Move slowly through a comfortable range.','Return with control; do not use momentum.'];
+ if(/squat|lunge|leg press|step-up|deadlift|hinge/.test(n)){mode='squat';steps=['Stand with feet about shoulder-width apart.','Bend hips and knees while keeping your chest controlled.','Push through your feet and stand tall without locking forcefully.'];}
+ else if(/push-up|press|chest|dip/.test(n)){mode='push';steps=['Set hands securely and keep your body aligned.','Lower under control while keeping elbows comfortable.','Press away and keep your trunk braced.'];}
+ else if(/curl|biceps|triceps|raise|extension/.test(n)){mode='curl';steps=['Keep your torso steady and shoulders relaxed.','Move the working joint smoothly through its range.','Lower slowly; avoid swinging or shrugging.'];}
+ else if(/plank|hold|bridge|dead bug|bird dog|crunch|sit-up|ab/.test(n)){mode='plank';steps=['Set your ribs and pelvis in a comfortable aligned position.','Brace gently and breathe continuously.','Hold or repeat with control; stop if your back sags or pain appears.'];}
+ else if(/run|sprint|jump|high knees|shuffle|ladder|pogo/.test(n)){mode='run';steps=['Begin with a gradual warm-up.','Move with quick, light, controlled steps.','Land softly and stop before technique breaks down.'];}
+ $('demoTitle').textContent=name;
+ $('demoFigure').setAttribute('class','demo-figure '+mode);
+ $('demoSteps').innerHTML=steps.map(x=>'<li>'+x+'</li>').join('');
+ $('demoOverlay').style.display='flex';
+}
+function closeDemo(){$('demoOverlay').style.display='none';}
+renderExercises();
+function dashboard(){ $('dWorkout').textContent=db.workouts;$('dStudy').textContent=db.study;$('dTasks').textContent=db.tasks.filter(t=>t.done).length;let s=db.profile.startDate?new Date(db.profile.startDate+'T00:00:00'):new Date();let day=Math.max(1,Math.min(90,Math.floor((new Date()-s)/86400000)+1));$('dDay').textContent=day+' / 90';$('dBar').style.width=(day/90*100)+'%'}
+function logWorkout(){db.workouts++;save();alert('Workout saved. Recover well!')}
+let restInt;function restTimer(){let n=60;clearInterval(restInt);$('rest').textContent=n+'s';restInt=setInterval(()=>{n--;$('rest').textContent=n+'s';if(n<=0){clearInterval(restInt);$('rest').textContent='Done!'}},1000)}
+let studyInt,studyRemaining=1500;function studyReset(){clearInterval(studyInt);studyRemaining=+$('studyMinutes').value*60;$('clock').textContent=fmt(studyRemaining)}
+function fmt(n){return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}function studyStart(){if(studyInt)return;if(studyRemaining<=0)studyReset();studyInt=setInterval(()=>{studyRemaining--;$('clock').textContent=fmt(studyRemaining);if(studyRemaining<=0){clearInterval(studyInt);studyInt=null;db.study+=+$('studyMinutes').value;save();alert('Focus session complete!')}},1000)}function studyPause(){clearInterval(studyInt);studyInt=null}
+$('studyMinutes').onchange=studyReset;studyReset();
+function saveStudyGoal(){db.studyGoal=$('studyGoal').value;save()}function addStudy(){if(!$('studyNote').value.trim())return;db.studyNotes.push($('studyNote').value);$('studyNote').value='';save()}
+function addPlan(){if(!$('planText').value.trim())return;db.plans.push({date:$('planDate').value,text:$('planText').value});$('planText').value='';save()}
+function addTodo(){if(!$('todoText').value.trim())return;db.tasks.push({text:$('todoText').value,done:false});$('todoText').value='';save()}
+function addJob(){if(!$('jobTitle').value.trim())return;db.jobs.push({title:$('jobTitle').value,status:$('jobStatus').value});$('jobTitle').value='';save()}
+function addSkill(){if(!$('skillName').value.trim())return;db.skills.push({name:$('skillName').value,hours:$('skillHours').value});$('skillName').value='';$('skillHours').value='';save()}
+function addMoney(){let amount=+$('moneyAmount').value;if(amount<=0)return;db.money.push({desc:$('moneyDesc').value,amount,type:$('moneyType').value});$('moneyDesc').value='';$('moneyAmount').value='';save()}
+function addHabit(){if(!$('habitName').value.trim())return;db.habits.push($('habitName').value);$('habitName').value='';save()}
+function addGoal(){if(!$('goalName').value.trim())return;db.goals.push({name:$('goalName').value,category:$('goalCategory').value,date:$('goalDate').value,done:false});$('goalName').value='';save()}
+function saveCareer(){db.career={target:$('careerTarget').value,roadmap:$('careerRoadmap').value};save()}
+function saveProfile(){db.profile={name:$('userName').value,startDate:$('startDate').value,location:$('location').value,level:$('level').value};save()}
+function saveReflection(){db.reflection=$('reflection').value;save()}
+function toggleTask(i){db.tasks[i].done=!db.tasks[i].done;save()}function deleteTask(i){if(!confirm('Delete this task permanently?'))return;db.tasks.splice(i,1);save()}function toggleGoal(i){db.goals[i].done=!db.goals[i].done;save()}function toggleHabit(i){let k=new Date().toISOString().slice(0,10);db.habitChecks[k]=db.habitChecks[k]||[];let a=db.habitChecks[k];a.includes(i)?db.habitChecks[k]=a.filter(x=>x!==i):a.push(i);save()}
+function renderAll(){
+$('studyGoalShow').textContent=db.studyGoal||'';$('studyNotes').innerHTML=db.studyNotes.map(n=>`<div class="item">${esc(n)}</div>`).join('');
+$('plans').innerHTML=db.plans.map(p=>`<div class="item">${esc(p.date||'No date')} — ${esc(p.text)}</div>`).join('');
+$('todos').innerHTML=db.tasks.map((t,i)=>`<div class="item row"><label style="flex:1"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"> ${esc(t.text)} ${t.done?'<span class=\"pill\">Completed</span>':''}</label><button class="delete-btn" onclick="deleteTask(${i})" title="Delete task">Delete</button></div>`).join('');
+$('jobs').innerHTML=db.jobs.map(j=>`<div class="item">${esc(j.title)} <span class="pill">${j.status}</span></div>`).join('');
+$('skillList').innerHTML=db.skills.map(s=>`<div class="item">${esc(s.name)} — ${esc(s.hours||'0')} hours/week</div>`).join('');
+let income=db.money.filter(x=>x.type==='Income').reduce((a,x)=>a+x.amount,0),expense=db.money.filter(x=>x.type==='Expense').reduce((a,x)=>a+x.amount,0);$('balance').textContent=(income-expense).toLocaleString();$('moneySummary').textContent='Income: '+income.toLocaleString()+' • Expenses: '+expense.toLocaleString();$('transactions').innerHTML=db.money.map(x=>`<div class="item">${esc(x.desc)} — ${x.type}: ${x.amount.toLocaleString()}</div>`).join('');
+$('habitList').innerHTML=db.habits.map((h,i)=>`<div class="item"><label><input type="checkbox" ${(db.habitChecks[new Date().toISOString().slice(0,10)]||[]).includes(i)?'checked':''} onchange="toggleHabit(${i})"> ${esc(h)}</label></div>`).join('');
+$('goalList').innerHTML=db.goals.map((g,i)=>`<div class="item"><label><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal(${i})"> ${esc(g.name)} <span class="pill">${esc(g.category)}</span><small>${esc(g.date||'No deadline')}</small></label></div>`).join('');
+$('analytics').innerHTML=[['Workouts',db.workouts],['Study minutes',db.study],['Tasks done',db.tasks.filter(x=>x.done).length],['Goals completed',db.goals.filter(x=>x.done).length],['Skills',db.skills.length],['Habits',db.habits.length]].map(x=>`<div class="card">${x[0]}<div class="metric">${x[1]}</div></div>`).join('');
+$('reflectionShow').textContent=db.reflection||'';if(db.profile.name)$('userName').value=db.profile.name;if(db.profile.startDate)$('startDate').value=db.profile.startDate;if(db.profile.location)$('location').value=db.profile.location;if(db.profile.level)$('level').value=db.profile.level;if(db.career){$('careerTarget').value=db.career.target||'';$('careerRoadmap').value=db.career.roadmap||''}
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='comeback-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function clearData(){if(confirm('Delete all COMEBACK data from this browser? Export backup first.')){localStorage.removeItem('comebackData');location.reload()}}
+function renderAllInit(){renderAll();dashboard()}renderAllInit();
+</script>
+<div class="demo-overlay" id="demoOverlay" onclick="if(event.target===this)closeDemo()">
+ <div class="demo-box">
+  <div class="row" style="justify-content:space-between;align-items:center"><div><span class="pill">COMEBACK ANIMATED COACH</span><h2 id="demoTitle">Exercise demo</h2></div><button onclick="closeDemo()">✕ Close</button></div>
+  <div class="demo-stage">
+   <svg id="demoFigure" class="demo-figure generic" viewBox="0 0 220 230" role="img" aria-label="Animated exercise coach illustration">
+    <circle class="joint" cx="110" cy="34" r="19"/>
+    <path class="bodypart" d="M110 55 L110 120"/>
+    <path class="bodypart" d="M110 70 L72 105 L58 139"/>
+    <path class="bodypart" d="M110 70 L148 105 L162 139"/>
+    <path class="bodypart" d="M110 120 L82 165 L75 207"/>
+    <path class="bodypart" d="M110 120 L138 165 L145 207"/>
+    <circle class="joint" cx="72" cy="105" r="6"/><circle class="joint" cx="148" cy="105" r="6"/>
+    <path d="M42 211H178" stroke="#777" stroke-width="4" stroke-linecap="round"/>
+   </svg>
+  </div>
+  <ol class="demo-steps" id="demoSteps"></ol>
+  <p class="note">Yeh illustrative 2D animation hai. Apni form control mein rakho; pain ya chakkar aaye to ruk jao. Animation professional coaching ka replacement nahi.</p>
+ </div>
+</div>
+</body></html>
