@@ -16,23 +16,98 @@ button,.field{border:1px solid var(--line);border-radius:9px;padding:9px 11px;ba
 .demo-overlay{position:fixed;inset:0;background:#000c;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
 .demo-box{width:min(720px,100%);background:#171720;border:1px solid #8f2633;border-radius:18px;padding:18px;box-shadow:0 18px 60px #000}
 .demo-stage{height:270px;background:radial-gradient(circle at 50% 35%,#35202a,#0d0d13 70%);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.demo-figure{width:220px;height:230px;overflow:visible}
-.demo-figure .bodypart{stroke:#ff5365;stroke-width:10;stroke-linecap:round;fill:none}
-.demo-figure .joint{fill:#f4d6d9;stroke:#ff5365;stroke-width:3}
-.demo-figure.squat{animation:squatMove 2.2s ease-in-out infinite}
-.demo-figure.push{animation:pushMove 2s ease-in-out infinite}
-.demo-figure.curl{animation:curlMove 1.8s ease-in-out infinite}
-.demo-figure.plank{animation:plankMove 2.4s ease-in-out infinite}
-.demo-figure.run{animation:runMove .75s ease-in-out infinite alternate}
-.demo-figure.generic{animation:genericMove 2s ease-in-out infinite}
-@keyframes squatMove{0%,100%{transform:translateY(-4px) rotate(0)}50%{transform:translateY(20px) rotate(5deg)}}
-@keyframes pushMove{0%,100%{transform:translateY(9px) rotate(0)}50%{transform:translateY(-7px) rotate(-3deg)}}
-@keyframes curlMove{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
-@keyframes plankMove{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(3px) rotate(1deg)}}
-@keyframes runMove{from{transform:translateX(-8px) rotate(-8deg)}to{transform:translateX(8px) rotate(8deg)}}
-@keyframes genericMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+ .demo-figure{width:300px;height:250px;overflow:visible}
+.demo-figure .skin{fill:#f0c6a7;stroke:#8e5949;stroke-width:2}
+.demo-figure .shirt{fill:#ed2939;stroke:#ff7580;stroke-width:2}
+.demo-figure .limb{fill:none;stroke:#f0c6a7;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.demo-figure .shoe{fill:#e8e8ee;stroke:#333;stroke-width:2}
+.demo-figure .equipment{fill:none;stroke:#aeb5c4;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.demo-figure .cable{fill:none;stroke:#e7c45a;stroke-width:3;stroke-dasharray:4 3}
+.demo-figure .weight{fill:#737b8b;stroke:#cbd1dc;stroke-width:2}
+.demo-figure .head{transform-box:fill-box;transform-origin:center}
+.demo-figure .arms{transform-box:fill-box;transform-origin:50% 10%}
+.demo-figure .legs{transform-box:fill-box;transform-origin:50% 5%}
+.demo-figure .body{transform-box:fill-box;transform-origin:50% 10%}
+.demo-figure.squat .body,.demo-figure.lunge .body{animation:bodyDip 2s ease-in-out infinite}
+.demo-figure.squat .legs,.demo-figure.lunge .legs{animation:legBend 2s ease-in-out infinite}
+.demo-figure.push .body,.demo-figure.plank .body{animation:floorPress 2s ease-in-out infinite}
+.demo-figure.push .arms,.demo-figure.plank .arms{animation:armPress 2s ease-in-out infinite}
+.demo-figure.fly .arms{animation:flyMove 2s ease-in-out infinite}
+.demo-figure.pull .arms{animation:pullMove 2s ease-in-out infinite}
+.demo-figure.curl .arms{animation:curlMove2 1.7s ease-in-out infinite}
+.demo-figure.raise .arms{animation:raiseMove 2s ease-in-out infinite}
+.demo-figure.hinge .body{animation:hingeMove 2.2s ease-in-out infinite}
+.demo-figure.run .legs{animation:runLegs .55s ease-in-out infinite alternate}
+.demo-figure.run .arms{animation:runArms .55s ease-in-out infinite alternate}
+.demo-figure.jump{animation:jumpMove .8s ease-in-out infinite}
+.demo-figure.rotate .body{animation:rotateMove 2s ease-in-out infinite}
+.demo-figure.calf .legs{animation:calfMove 1.5s ease-in-out infinite}
+@keyframes bodyDip{0%,100%{transform:translateY(0)}50%{transform:translateY(17px)}}
+@keyframes legBend{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.82)}}
+@keyframes floorPress{0%,100%{transform:translateY(9px) rotate(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
+@keyframes armPress{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
+@keyframes flyMove{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(28deg)}}
+@keyframes pullMove{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@keyframes curlMove2{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(35deg)}}
+@keyframes raiseMove{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(38deg)}}
+@keyframes hingeMove{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
+@keyframes runLegs{from{transform:rotate(-20deg)}to{transform:rotate(24deg)}}
+@keyframes runArms{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+@keyframes jumpMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+@keyframes rotateMove{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes calfMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .demo-steps{color:#ddd;font-size:14px;margin:12px 0}.demo-steps li{margin:5px 0}
 @media(prefers-reduced-motion:reduce){.demo-figure{animation:none!important}}
+
+/* COMEBACK full-cycle 2D exercise coach */
+.demo-stage{height:310px;background:radial-gradient(circle at 50% 42%,#3b202b,#0b0b12 72%)}
+.demo-figure{width:min(540px,100%);height:300px}
+.demo-figure .coach-skin{fill:#e9b995;stroke:#8b5948;stroke-width:2}
+.demo-figure .coach-shirt{fill:#e92d43;stroke:#ff8791;stroke-width:3}
+.demo-figure .coach-pants{fill:#252b3a;stroke:#667086;stroke-width:3}
+.demo-figure .coach-limb{fill:none;stroke:#e9b995;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.demo-figure .coach-shoe{fill:#f4f4f7;stroke:#30313a;stroke-width:2}
+.demo-figure .coach-equip{fill:none;stroke:#9da7b8;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.demo-figure .coach-cable{fill:none;stroke:#e8c45b;stroke-width:3}
+.demo-figure .coach-weight{fill:#737d90;stroke:#d5d9e0;stroke-width:2}
+.demo-figure .moving{transform-box:fill-box;transform-origin:center}
+.demo-figure.pushup .bodyline{animation:pushBody 2.4s ease-in-out infinite}
+.demo-figure.pushup .upperarm{animation:pushArm 2.4s ease-in-out infinite}
+.demo-figure.squat2 .torso{animation:squatTorso 2.4s ease-in-out infinite}
+.demo-figure.squat2 .thighs{animation:squatLeg 2.4s ease-in-out infinite}
+.demo-figure.fly2 .leftarm{animation:flyLeft 2.4s ease-in-out infinite}
+.demo-figure.fly2 .rightarm{animation:flyRight 2.4s ease-in-out infinite}
+.demo-figure.row2 .arms2{animation:rowArms 2.2s ease-in-out infinite}
+.demo-figure.curl2 .curlarm{animation:curlArm 1.8s ease-in-out infinite}
+.demo-figure.raise2 .arms2{animation:raiseArms 2.2s ease-in-out infinite}
+.demo-figure.hinge2 .torso{animation:hingeTorso 2.4s ease-in-out infinite}
+.demo-figure.lunge2 .torso{animation:lungeTorso 2.3s ease-in-out infinite}
+.demo-figure.lunge2 .frontleg{animation:lungeLeg 2.3s ease-in-out infinite}
+.demo-figure.plank2 .core{animation:plankCore 2s ease-in-out infinite}
+.demo-figure.run2 .runlegs{animation:runCycle .55s ease-in-out infinite alternate}
+.demo-figure.jump2 .jumper{animation:jumpCycle 1.1s ease-in-out infinite}
+.demo-figure.calf2 .calfbody{animation:calfCycle 1.6s ease-in-out infinite}
+.demo-figure.rotate2 .rotatebody{animation:twistCycle 2.2s ease-in-out infinite}
+@keyframes pushBody{0%,100%{transform:translateY(-8px)}50%{transform:translateY(12px)}}
+@keyframes pushArm{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes squatTorso{0%,100%{transform:translateY(0)}45%,55%{transform:translateY(23px)}}
+@keyframes squatLeg{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.72)}}
+@keyframes flyLeft{0%,100%{transform:rotate(38deg)}50%{transform:rotate(-28deg)}}
+@keyframes flyRight{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(28deg)}}
+@keyframes rowArms{0%,100%{transform:translateX(0) rotate(-8deg)}50%{transform:translateX(-20px) rotate(18deg)}}
+@keyframes curlArm{0%,100%{transform:rotate(28deg)}50%{transform:rotate(-58deg)}}
+@keyframes raiseArms{0%,100%{transform:rotate(38deg)}50%{transform:rotate(-72deg)}}
+@keyframes hingeTorso{0%,100%{transform:rotate(0)}50%{transform:rotate(32deg)}}
+@keyframes lungeTorso{0%,100%{transform:translateY(0)}50%{transform:translateY(20px)}}
+@keyframes lungeLeg{0%,100%{transform:translateY(0)}50%{transform:translateY(15px)}}
+@keyframes plankCore{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes runCycle{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes jumpCycle{0%,100%{transform:translateY(0)}45%{transform:translateY(-34px)}65%{transform:translateY(-34px)}}
+@keyframes calfCycle{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes twistCycle{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+.demo-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.demo-controls button{padding:7px 12px}
+
 </style></head><body>
 <header><div><img class="brand-logo" src="comeback-logo.png" alt="COMEBACK — Your Second Chance for Everyone"><small class="brand-tagline">Not just a fitness app. A second chance for everyone.</small></div><button onclick="backup()">Export backup</button></header>
 <div class="layout"><aside><nav id="nav">
@@ -41,8 +116,8 @@ button,.field{border:1px solid var(--line);border-radius:9px;padding:9px 11px;ba
 <section id="dashboard" class="page active"><div class="hero"><span class="pill">90-DAY CHALLENGE</span><h1>Build your <span class="red">COMEBACK.</span></h1><p>Train your body, sharpen your mind, build skills, manage money and make progress every day.</p><button class="primary" onclick="show('workouts')">Start training</button></div><div class="grid"><div class="card">Workout sessions<div class="metric" id="dWorkout">0</div></div><div class="card">Study minutes<div class="metric" id="dStudy">0</div></div><div class="card">Tasks completed<div class="metric" id="dTasks">0</div></div><div class="card">Challenge day<div class="metric" id="dDay">1 / 90</div><div class="bar"><span id="dBar" style="width:1%"></span></div></div></div><div class="card"><h3>Today's reminder</h3>Consistency beats intensity. Train smart, study with focus and recover properly.</div></section>
 <section id="workouts" class="page"><div class="hero"><span class="pill">ADVANCED • HOME + GYM</span><h1>90-Day Athletic Body + Stamina</h1><p>Days 1–30 Foundation & Conditioning • Days 31–60 Strength & Power • Days 61–90 Performance. Warm up 5–10 minutes, cool down, sleep and recover. Scale volume to your ability.</p><div class="row"><button class="primary" onclick="logWorkout()">Log today's workout</button><button onclick="restTimer()">60-second rest timer</button><b id="rest" class="red"></b></div></div>
 <div class="card"><h3>Weekly split</h3><div class="grid" id="split"></div><small>Sunday is recovery. These are training themes, not instructions to perform every exercise every day.</small></div>
-<div class="card"><h3>Exercise library</h3><div class="row"><select class="field" id="body" onchange="renderExercises()"><option value="">All body parts</option></select><select class="field" id="place" onchange="renderExercises()"><option value="">Home + Gym</option><option>Home</option><option>Gym</option><option>Both</option></select><input class="field" id="search" placeholder="Search exercise or muscle" oninput="renderExercises()"></div><div id="exerciseList"></div><small>Expandable starter library: it covers many established movements, not literally every exercise variation in the world. Check technique and choose safe progressions.</small></div>
-<div class="card"><h3>Anime coach settings</h3><div class="row"><select class="field" id="coachStyle"><option>Original COMEBACK anime</option><option>Japanese 2D anime</option><option>Realistic 3D anime</option></select><select class="field" id="coachGender"><option>Male coach</option><option>Female coach</option></select></div><p>Coach guidance: choose an exercise and press “Watch animated demo” to see an illustrative 2D movement animation and step-by-step form cues. Select coach style and gender as preferences; the current demo character is a simple 2D illustration.</p></div></section>
+<div class="card"><h3>Exercise library <span class="pill" id="exerciseCount">185 movement demos</span></h3><div class="row"><select class="field" id="body" onchange="renderExercises()"><option value="">All body parts</option></select><select class="field" id="place" onchange="renderExercises()"><option value="">Home + Gym</option><option>Home</option><option>Gym</option><option>Both</option></select><input class="field" id="search" placeholder="Search exercise or muscle" oninput="renderExercises()"></div><div id="exerciseList"></div><small>Expandable starter library: it covers many established movements, not literally every exercise variation in the world. Check technique and choose safe progressions.</small></div>
+<div class="card"><h3>Anime coach settings</h3><div class="row"><select class="field" id="coachStyle"><option>Original COMEBACK anime</option><option>Japanese 2D anime</option><option>Realistic 3D anime</option></select><select class="field" id="coachGender"><option>Male coach</option><option>Female coach</option></select></div><p>Coach guidance: each exercise is matched to its own movement pattern and form cues. The coach is an original animated 2D human illustration; equipment is shown where relevant. This is a visual guide, not a substitute for an in-person technique check.</p></div></section>
 <section id="study" class="page"><h1>Study Centre</h1><div class="grid"><div class="card"><h3>Focus timer</h3><select class="field" id="studyMinutes"><option>15</option><option selected>25</option><option>30</option><option>45</option><option>60</option></select><div class="timer" id="clock">25:00</div><button class="primary" onclick="studyStart()">Start</button> <button onclick="studyPause()">Pause</button> <button onclick="studyReset()">Reset</button></div><div class="card"><h3>Study goal</h3><input class="field" id="studyGoal" placeholder="e.g. Complete chapter 3"><button onclick="saveStudyGoal()">Save</button><p id="studyGoalShow"></p></div></div><div class="card"><h3>Learning log</h3><input class="field" id="studyNote" placeholder="What did you learn?"><button onclick="addStudy()">Add entry</button><div id="studyNotes"></div></div></section>
 <section id="planner" class="page"><h1>My Planner</h1><div class="card"><input class="field" type="date" id="planDate"><input class="field" id="planText" placeholder="Plan / appointment"><button class="primary" onclick="addPlan()">Add plan</button><div id="plans"></div></div></section>
 <section id="todo" class="page"><h1>To-do List</h1><div class="card"><input class="field" id="todoText" placeholder="Add a task"><button class="primary" onclick="addTodo()">Add task</button><div id="todos"></div></div></section>
@@ -96,21 +171,60 @@ const homeNames=/push-up|plank|crunch|sit-up|dead bug|bird dog|squat|lunge|glute
 const gymNames=/barbell|cable|machine|pec deck|lat pulldown|leg press|leg extension|leg curl|hack squat|t-bar|rack pull|smith|adductor machine|hip abduction/i;
 let exercises=[];Object.entries(library).forEach(([group,list])=>list.split(';').forEach(name=>{let place=gymNames.test(name)?'Gym':homeNames.test(name)?'Both':'Both';exercises.push({group,name,place})}));
 Object.keys(library).forEach(g=>$('body').add(new Option(g,g)));
+$('exerciseCount').textContent=exercises.length+' exercise-specific demo profiles';
 function renderExercises(){let g=$('body').value,p=$('place').value,q=$('search').value.toLowerCase();let a=exercises.filter(x=>(!g||x.group===g)&&(!p||p==='Both'||x.place===p||x.place==='Both')&&(x.name.toLowerCase().includes(q)||x.group.toLowerCase().includes(q)));$('exerciseList').innerHTML=a.map(x=>`<div class="exercise"><b>${x.name}</b> <span class="pill">${x.group}</span><small>${x.place==='Gym'?'Gym equipment may be required':'Home or gym variation'} • 2–4 sets • 6–15 reps (adapt to goal) • 60–120 sec rest</small><small>Form: use controlled range, brace your trunk, avoid momentum. Warm up first; stop for sharp pain.</small><button class="primary" onclick="showDemo(decodeURIComponent('${encodeURIComponent(x.name)}'),decodeURIComponent('${encodeURIComponent(x.group)}'))">▶ Watch animated demo</button></div>`).join('')||'<p class="muted">No matching exercises.</p>'}
 
-function showDemo(name,group){
+function exerciseProfile(name,group){
  const n=name.toLowerCase(),g=group.toLowerCase();
- let mode='generic',steps=['Start in a stable position and brace your core.','Move slowly through a comfortable range.','Return with control; do not use momentum.'];
- if(/squat|lunge|leg press|step-up|deadlift|hinge/.test(n)){mode='squat';steps=['Stand with feet about shoulder-width apart.','Bend hips and knees while keeping your chest controlled.','Push through your feet and stand tall without locking forcefully.'];}
- else if(/push-up|press|chest|dip/.test(n)){mode='push';steps=['Set hands securely and keep your body aligned.','Lower under control while keeping elbows comfortable.','Press away and keep your trunk braced.'];}
- else if(/curl|biceps|triceps|raise|extension/.test(n)){mode='curl';steps=['Keep your torso steady and shoulders relaxed.','Move the working joint smoothly through its range.','Lower slowly; avoid swinging or shrugging.'];}
- else if(/plank|hold|bridge|dead bug|bird dog|crunch|sit-up|ab/.test(n)){mode='plank';steps=['Set your ribs and pelvis in a comfortable aligned position.','Brace gently and breathe continuously.','Hold or repeat with control; stop if your back sags or pain appears.'];}
- else if(/run|sprint|jump|high knees|shuffle|ladder|pogo/.test(n)){mode='run';steps=['Begin with a gradual warm-up.','Move with quick, light, controlled steps.','Land softly and stop before technique breaks down.'];}
+ let mode='raise2',equipment='Bodyweight / controlled range',steps=[];
+ const set=(m,e,a,b,c)=>{mode=m;equipment=e;steps=[a,b,c];};
+ if(/neck/.test(g)){
+  set('rotate2','No equipment','Sit or stand tall; keep shoulders relaxed and jaw unclenched.','Move only a small, pain-free distance in the named direction; for isometrics gently press against your hand without moving.','Release slowly and return to neutral. Never force or load the neck.');
+ }else if(/mobility|recovery/.test(g)||/stretch|foam rolling|child pose|cat-cow|breathing|walking/.test(n)){
+  set('rotate2','Mat / optional foam roller','Set up in a comfortable position and breathe slowly.','Move gradually through the named stretch or mobility path; avoid bouncing and forcing end range.','Ease back to neutral, switch sides if needed, and keep breathing.');
+ }else if(/running|endurance|sprint|speed|agility/.test(g)||/run|sprint|cycling|rowing|swimming|walk|shuffle|ladder|high knees|carioca|shuttle|march|jog/.test(n)){
+  set('run2','Open floor / cardio equipment','Begin tall with a slight forward athletic lean and relaxed shoulders.','Cycle the named locomotion pattern: alternate opposite arm and leg, landing softly under your body.','Reduce speed gradually; finish balanced rather than stopping abruptly.');
+ }else if(/jump|power/.test(g)||/jump|pogo|bound|hop|box jump|slam|throw/.test(n)){
+  set('jump2','Clear landing area / optional box or ball','Stand with feet stable; load hips and knees into a shallow countermovement.','Drive through the floor into the jump or named power action; keep knees tracking with toes.','Land softly with hips back and knees bent, absorb impact, then reset before repeating.');
+ }else if(/balance|coordination/.test(g)||/balance|heel-to-toe|bosu|single-leg/.test(n)){
+  set('calf2','Floor / optional balance pad','Stand tall near support; shift weight onto the working foot.','Perform the named balance reach or controlled stance; keep pelvis level and foot tripod grounded.','Return slowly, regain stable footing, then switch sides.');
+ }else if(/calf|ankle/.test(g)||/calf raise|heel raise|tibialis|ankle circle|ankle rock/.test(n)){
+  set('calf2','Step / wall support optional','Stand tall with feet aligned and hold support if needed.','For calf work rise onto the balls of the feet; for tibialis work lift toes toward shins; for ankle mobility trace a slow circle/rock.','Pause at the top or end range, then lower or return slowly.');
+ }else if(/push-up|press-up|pike push|handstand push|bench press|chest press|dip|pushdown|extension|skull crusher/.test(n)){
+  set('pushup','Floor / bench / bar / cable as named','Set hands or implement securely; brace trunk and keep wrists stacked with forearms.','Lower or bend elbows under control through a comfortable range; keep shoulders stable.','Press or extend to the start position without bouncing or snapping the elbows.');
+ }else if(/fly|pec deck/.test(n)){
+  set('fly2','Cable / dumbbells / pec-deck as named','Set a soft elbow bend and stable torso; start with arms open in a comfortable stretch.','Sweep arms in a controlled arc toward the midline, keeping the same elbow angle.','Open slowly to the start without letting shoulders roll forward.');
+ }else if(/squat|leg press|wall sit/.test(n)){
+  set('squat2','Bodyweight / bar / machine as named','Set feet about shoulder-width; brace abdomen and keep whole foot grounded.','Sit hips down and back while knees track in line with toes; keep torso controlled.','Drive through the whole foot to stand, finishing tall without over-arching.');
+ }else if(/lunge|split squat|step-up|cossack|side lunge/.test(n)){
+  set('lunge2','Floor / step / dumbbells as named','Stand tall and set a stable split stance or step position.','Lower hips under control; keep front knee tracking over toes and torso steady.','Push through the working foot to return; complete both sides evenly.');
+ }else if(/deadlift|hinge|good morning|romanian|pull-through|hip thrust|glute bridge|kickback|hamstring|leg curl|nordic/.test(n)||/hamstrings|glutes|lower back/.test(g)){
+  set('hinge2','Bar / dumbbell / cable / bench as named','Brace trunk and set a neutral spine; soften knees if this is a hinge pattern.','Move through the named hip extension or curl: hinge hips back with load close, or drive hips upward while keeping ribs down.','Return slowly to the start; avoid bouncing or leaning back at lockout.');
+ }else if(/row|pull-up|pulldown|chin-up|face pull|dead hang/.test(n)||/back/.test(g)){
+  set('row2','Bar / cable / dumbbells as named','Start with arms reaching and shoulders controlled; brace torso.','Pull elbows toward ribs or pull body toward bar without swinging or shrugging.','Reach forward slowly until arms extend while keeping shoulder control.');
+ }else if(/curl|biceps|hammer|wrist curl|reverse curl|shrug|farmer carry|plate pinch|wrist roller/.test(n)||/biceps|forearms|traps/.test(g)){
+  set('curl2','Dumbbells / bar / handles as named','Stand tall; set wrists neutral and keep elbows close for curls, or hold load firmly for carries.','Curl by bending elbows without swinging; for carries or holds, walk/hold tall with shoulders level.','Lower slowly or stop and set the load down with control.');
+ }else if(/crunch|sit-up|reverse crunch|leg raise|dead bug|flutter|bicycle|russian twist|woodchop|pallof|side bend|plank|bird dog|hollow|ab wheel|bear crawl|superman/.test(n)||/abs|obliques|core/.test(g)){
+  set('plank2','Mat / cable / wheel as named','Set ribs over pelvis and brace abdomen; keep lower back comfortable.','Perform the named trunk action slowly: curl, rotate, reach, extend or hold without losing trunk control.','Return with control; breathe continuously and avoid pulling on the neck.');
+ }else if(/raise|shoulder|lateral|front raise|press|upright row|reverse fly|external rotation|abduction|adduction|clamshell|march|hip flexor/.test(n)||/shoulder|adductor|abductor|hip flexor/.test(g)){
+  set('raise2','Dumbbell / cable / band / machine as named','Stand or lie in the named setup; brace trunk and keep joints aligned.','Lift, rotate, abduct or extend through the named path without swinging or shrugging.','Lower slowly to the start and keep tension controlled.');
+ }else{
+  set('raise2','Bodyweight / equipment as named','Set the exact start position for the named movement and brace gently.','Move through the exercise-specific range at a controlled pace; keep the target joint aligned.','Reverse the same path slowly and reset before the next repetition.');
+ }
+ return {mode,equipment,steps};
+}
+function showDemo(name,group){
+ const profile=exerciseProfile(name,group);
  $('demoTitle').textContent=name;
- $('demoFigure').setAttribute('class','demo-figure '+mode);
- $('demoSteps').innerHTML=steps.map(x=>'<li>'+x+'</li>').join('');
+ const figure=$('demoFigure');
+ figure.setAttribute('class','demo-figure '+profile.mode);
+ figure.setAttribute('viewBox','0 0 420 270');
+ figure.innerHTML=coachSVG(profile.mode);
+ $('demoSteps').innerHTML=profile.steps.map(x=>'<li>'+x+'</li>').join('');
+ $('demoNote').textContent=profile.equipment+' • Full cycle loops continuously: start → working phase → controlled return. 2D technique guide; equipment is schematic and exact form may vary by variation.';
  $('demoOverlay').style.display='flex';
 }
+
 function closeDemo(){$('demoOverlay').style.display='none';}
 renderExercises();
 function dashboard(){ $('dWorkout').textContent=db.workouts;$('dStudy').textContent=db.study;$('dTasks').textContent=db.tasks.filter(t=>t.done).length;let s=db.profile.startDate?new Date(db.profile.startDate+'T00:00:00'):new Date();let day=Math.max(1,Math.min(90,Math.floor((new Date()-s)/86400000)+1));$('dDay').textContent=day+' / 90';$('dBar').style.width=(day/90*100)+'%'}
@@ -152,19 +266,19 @@ function renderAllInit(){renderAll();dashboard()}renderAllInit();
  <div class="demo-box">
   <div class="row" style="justify-content:space-between;align-items:center"><div><span class="pill">COMEBACK ANIMATED COACH</span><h2 id="demoTitle">Exercise demo</h2></div><button onclick="closeDemo()">✕ Close</button></div>
   <div class="demo-stage">
-   <svg id="demoFigure" class="demo-figure generic" viewBox="0 0 220 230" role="img" aria-label="Animated exercise coach illustration">
-    <circle class="joint" cx="110" cy="34" r="19"/>
-    <path class="bodypart" d="M110 55 L110 120"/>
-    <path class="bodypart" d="M110 70 L72 105 L58 139"/>
-    <path class="bodypart" d="M110 70 L148 105 L162 139"/>
-    <path class="bodypart" d="M110 120 L82 165 L75 207"/>
-    <path class="bodypart" d="M110 120 L138 165 L145 207"/>
-    <circle class="joint" cx="72" cy="105" r="6"/><circle class="joint" cx="148" cy="105" r="6"/>
-    <path d="M42 211H178" stroke="#777" stroke-width="4" stroke-linecap="round"/>
+   <svg id="demoFigure" class="demo-figure raise" viewBox="0 0 300 250" role="img" aria-label="Animated human exercise coach demonstrating movement">
+    <g class="equipment"><path d="M28 35V222M272 35V222M18 222H282"/><path d="M28 72L65 72M272 72L235 72"/></g>
+    <g class="cable"><path d="M28 72L103 104M272 72L197 104"/></g>
+    <g class="weight"><rect x="15" y="60" width="18" height="25" rx="4"/><rect x="267" y="60" width="18" height="25" rx="4"/></g>
+    <ellipse cx="150" cy="225" rx="72" ry="7" fill="#777" opacity=".45"/>
+    <g class="body"><path class="shirt" d="M128 79Q150 68 172 79L181 132Q150 148 119 132Z"/><path class="skin" d="M137 64L137 78Q150 88 163 78L163 64Z"/><circle class="skin head" cx="150" cy="43" r="23"/><path d="M130 37Q132 14 151 17Q170 17 172 38Q158 27 130 37" fill="#25202a"/>
+     <g class="arms"><path class="limb" d="M126 88L91 112L70 145M174 88L209 112L230 145"/><circle class="skin" cx="91" cy="112" r="8"/><circle class="skin" cx="209" cy="112" r="8"/><circle class="skin" cx="70" cy="145" r="7"/><circle class="skin" cx="230" cy="145" r="7"/></g>
+     <g class="legs"><path class="limb" d="M133 135L126 177L113 215M167 135L174 177L187 215"/><path class="shoe" d="M96 214Q112 207 120 215L119 224H91Q89 219 96 214ZM180 215Q190 207 201 215L209 224H180Z"/></g>
+    </g>
    </svg>
   </div>
   <ol class="demo-steps" id="demoSteps"></ol>
-  <p class="note">Yeh illustrative 2D animation hai. Apni form control mein rakho; pain ya chakkar aaye to ruk jao. Animation professional coaching ka replacement nahi.</p>
+  <p class="note" id="demoNote">2D coach animation. Use a manageable load and stop if you feel sharp pain or dizziness.</p>
  </div>
 </div>
 </body></html>
