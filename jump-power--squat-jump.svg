@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img" aria-label="Squat jump, target area LEGS">
+<defs><linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f2d5c0"/><stop offset="1" stop-color="#a9aeb7"/></linearGradient><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf0f4"/></linearGradient></defs>
+<rect width="300" height="330" rx="12" fill="url(#bg)"/>
+<text x="150" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#161923">Squat jump</text>
+<g stroke="#68707d" stroke-width="2" stroke-linejoin="round" fill="url(#skin)">
+<circle cx="150" cy="58" r="23"/><path d="M136 78 L164 78 L169 96 L191 101 L202 128 L188 143 L181 185 L169 194 L131 194 L119 185 L112 143 L98 128 L108 101 L131 96Z"/>
+<path d="M111 105 L91 112 L67 177 L79 182 L111 139Z"/><path d="M189 105 L209 112 L233 177 L221 182 L189 139Z"/>
+<path d="M126 187 L150 190 L145 270 L127 270 L116 198Z"/><path d="M150 190 L174 187 L184 198 L173 270 L155 270Z"/>
+<path d="M127 270 L145 270 L143 298 L118 298Z"/><path d="M155 270 L173 270 L183 298 L158 298Z"/>
+</g>
+<g fill="#ed2939" stroke="#a91528" stroke-width="1.2" opacity=".96"><path d="M119 183 L151 183 L145 260 L119 260Z"/><path d="M153 183 L185 183 L185 260 L159 260Z"/></g>
+<path d="M150 82V190 M150 190L150 270" stroke="#737b88" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>
+<rect x="13" y="306" width="274" height="17" rx="8" fill="#171923"/><text x="150" y="318" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">TARGET MUSCLES: LEGS</text>
+</svg>
