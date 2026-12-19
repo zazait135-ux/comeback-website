@@ -46,8 +46,13 @@ label{display:block;margin:6px 0}textarea{min-height:80px}
 .target-key{font-size:11px;color:#ff6978;margin-top:5px}
 @media(max-width:520px){.exercise-grid{grid-template-columns:1fr 1fr;gap:8px}.exercise-art{height:150px}.exercise-art svg{height:145px}.exercise-info{padding:9px}.exercise-info h4{font-size:13px}}
 
-</style></head><body>
-<header><div><div class="logo">COME<b>BACK</b></div><div class="tag">Not just a fitness app. A second chance for everyone.</div></div><button onclick="exportBackup()">Export backup</button></header>
+
+.four-step-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.four-step-guide>div{border:1px solid #444;background:#17171e;border-radius:8px;padding:9px;min-height:66px}
+.four-step-guide b{display:block;color:#f04455;font-size:11px;margin-bottom:4px}
+.four-step-guide span{font-size:12px;color:#e7e7eb}
+.brand-wrap{display:flex;align-items:center;gap:14px}.brand-logo{width:150px;height:auto;max-height:62px;object-fit:contain}.tag{max-width:360px}@media(max-width:600px){.brand-wrap{gap:8px;flex-wrap:wrap}.brand-logo{width:118px}.tag{font-size:10px}}\n</style></head><body>
+<header><div class="brand-wrap"><img class="brand-logo" src="comeback-logo.png" alt="COMEBACK logo"><div class="tag">Not just a fitness app. A second chance for everyone.</div></div><button onclick="exportBackup()">Export backup</button></header>
 <div class="layout"><aside><nav id="nav">
 <button class="active" data-page="dashboard">⌂ Dashboard</button><button data-page="workouts">💪 Workouts</button><button data-page="study">📚 Study Centre</button><button data-page="planner">🗓 My Planner</button><button data-page="todo">✓ To-do List</button><button data-page="career">🚀 Skills & Career</button><button data-page="finance">💰 Finance Tracker</button><button data-page="habits">🔥 Habit Tracker</button><button data-page="goals">🎯 My Comeback</button><button data-page="progress">📈 Progress</button><button data-page="profile">⚙ Profile & Settings</button>
 </nav></aside><main>
@@ -56,7 +61,7 @@ label{display:block;margin:6px 0}textarea{min-height:80px}
 <section id="workouts" class="page"><div class="hero"><span class="pill">ADVANCED • HOME + GYM</span><h1>90-Day Athletic Body + Stamina</h1><p>Days 1–30 Foundation & Conditioning • Days 31–60 Strength & Power • Days 61–90 Performance. Warm up 5–10 minutes, cool down and recover.</p><div class="row"><button class="primary" onclick="logWorkout()">Log today's workout</button><button onclick="startRest()">60-second rest timer</button><b id="rest" class="red"></b></div></div>
 <div class="card" id="bakiGymPlan"><div class="row" style="justify-content:space-between"><div><span class="pill">GYM SECTION • 12-WEEK PLAN</span><h3 style="margin-top:8px">Baki Hanma Gym Workout Plan</h3><p class="muted">The exact workout chart you provided. Open the image to view it larger.</p></div><button class="primary" onclick="window.open('baki-hanma-workout-plan.jfif','_blank')">View full image</button></div><a href="baki-hanma-workout-plan.jfif" target="_blank" rel="noopener"><img src="baki-hanma-workout-plan.jfif" alt="Baki Hanma 7-day gym workout plan" style="display:block;width:100%;max-width:760px;height:auto;margin:12px auto;border:1px solid #49303a;border-radius:12px"></a><small class="muted">6 training days • 1 rest day • Advanced. Use appropriate weights and recovery; adjust if needed.</small></div>
 <div class="card"><h3>COMEBACK weekly split (Home + Gym)</h3><div class="grid" id="split"></div></div>
-<div class="card"><h3>Exercise library</h3><div class="row"><select class="field" id="body" onchange="renderExercises()"><option value="">All muscle groups</option></select><select class="field" id="place" onchange="renderExercises()"><option value="">Home + Gym</option><option>Home</option><option>Gym</option></select><input class="field" id="search" placeholder="Search exercise or muscle" oninput="renderExercises()"></div><div id="exerciseList"></div><small class="muted">Muscle map: red shows the main muscle group trained. These are illustrated anatomy guides, not photorealistic 3D exercise videos.</small></div></section>
+<div class="card"><h3>Exercise library</h3><div class="row"><select class="field" id="body" onchange="renderExercises()"><option value="">All muscle groups</option></select><select class="field" id="place" onchange="renderExercises()"><option value="">All exercises</option><option>Home</option><option>Gym</option></select><input class="field" id="search" placeholder="Search exercise or muscle" oninput="renderExercises()"></div><div id="exerciseList"></div><small class="muted">Home and Gym lists are separate. Each exercise has its own movement instructions; red marks the main muscle group. The current guide uses illustrated anatomy plus written steps, not a unique photo/video for every exercise yet.</small></div></section>
 <section id="study" class="page"><h1>Study Centre</h1><div class="grid"><div class="card"><h3>Focus timer</h3><select class="field" id="studyMinutes"><option>15</option><option selected>25</option><option>30</option><option>45</option><option>60</option></select><div class="timer" id="clock">25:00</div><button class="primary" onclick="studyStart()">Start</button> <button onclick="studyPause()">Pause</button> <button onclick="studyReset()">Reset</button></div><div class="card"><h3>Study goal</h3><input class="field" id="studyGoal" placeholder="e.g. Complete chapter 3"><button onclick="saveStudyGoal()">Save</button><p id="studyGoalShow"></p></div></div><div class="card"><h3>Learning log</h3><input class="field" id="studyNote" placeholder="What did you learn?"><button onclick="addStudy()">Add entry</button><div id="studyNotes"></div></div></section>
 <section id="planner" class="page"><h1>My Planner</h1><div class="card"><input class="field" type="date" id="planDate"><input class="field" id="planText" placeholder="Plan / appointment"><button class="primary" onclick="addPlan()">Add plan</button><div id="plans"></div></div></section>
 <section id="todo" class="page"><h1>To-do List</h1><div class="card"><input class="field" id="todoText" placeholder="Add a task"><button class="primary" onclick="addTodo()">Add task</button><div id="todos"></div></div></section>
@@ -93,9 +98,16 @@ const library={
 'Mobility & Recovery':['World Greatest Stretch','Hip Flexor Stretch','Hamstring Stretch','Quad Stretch','Calf Stretch','Thoracic Rotation','Shoulder Dislocates','Ankle Mobility Drill','Cat-Cow','Child’s Pose','Foam Rolling']
 };
 Object.keys(library).forEach(g=>$('body').add(new Option(g,g)));
-const gym=/barbell|cable|machine|pec deck|lat pulldown|leg press|leg extension|leg curl|hack squat|t-bar|rack pull|smith|sled|battle ropes/i;
-const home=/push-up|plank|crunch|sit-up|bridge|dead bug|bird dog|mountain climber|burpee|jump|lunge|squat|stretch|crawl|high knees|run|jog|calf raise|pull-up|chin-up/i;
-let exercises=[];Object.entries(library).forEach(([group,list])=>list.forEach(name=>exercises.push({group,name,place:gym.test(name)?'Gym':home.test(name)?'Both':'Both'})));
+// Separate libraries: Home uses bodyweight/basic household-load movements;
+ // Gym uses barbell, dumbbell, cable, machine and gym-station movements.
+const gym=/barbell|dumbbell|cable|machine|pec deck|lat pulldown|leg press|leg extension|leg curl|hack squat|t-bar|rack pull|smith|sled|battle ropes|preacher|ab wheel|weighted|bench press|chest-supported|seated row|overhead press|farmer's walk|kettlebell|trap bar|plate-loaded/i;
+const home=/push-up|plank|crunch|sit-up|bridge|dead bug|bird dog|mountain climber|burpee|jump|lunge|squat|stretch|crawl|high knees|run|jog|calf raise|pull-up|chin-up|superman|wall sit|step-up|hollow hold|russian twist|nordic curl|clamshell|pike push-up|arm circle|shadow boxing|backpack|single-leg/i;
+let exercises=[];
+Object.entries(library).forEach(([group,list])=>list.forEach(name=>{
+ const isGym=gym.test(name), isHome=home.test(name);
+ if(isGym) exercises.push({group,name,place:'Gym'});
+ else if(isHome) exercises.push({group,name,place:'Home'});
+}));
 
 function muscleSvg(group){
  const shapes={
@@ -141,13 +153,13 @@ function exerciseSteps(name){
 function renderExercises(){
  let g=$('body').value,p=$('place').value,q=$('search').value.toLowerCase();
  const bakiPlan=$('bakiGymPlan'); if(bakiPlan) bakiPlan.style.display=(p==='Home'?'none':'block');
- let a=exercises.filter(x=>(!g||x.group===g)&&(!p||(p==='Home'?x.place!=='Gym':true))&&(x.name.toLowerCase().includes(q)||x.group.toLowerCase().includes(q)));
+ let a=exercises.filter(x=>(!g||x.group===g)&&(!p||x.place===p)&&(x.name.toLowerCase().includes(q)||x.group.toLowerCase().includes(q)));
  $('exerciseList').innerHTML='<div class="exercise-grid">'+a.map(x=>`<article class="exercise-card">
  <div class="exercise-art">${muscleSvg(x.group)}</div><div class="exercise-info">
- <h4>${x.name}</h4><span class="pill">${x.group}</span><div class="target-key">RED TARGET: ${exerciseTarget(x.group)}</div>
- <div class="muted">2–4 sets • 6–15 reps • 60–120 sec rest</div>
+ <h4>${x.name}</h4><span class="pill">${x.group} • ${x.place}</span><div class="target-key">RED TARGET: ${exerciseTarget(x.group)}</div>
+ <div class="muted">${x.place==='Home'?'No gym machines required • bodyweight/basic home setup':'Gym equipment exercise'} • 2–4 sets • 6–15 reps • 60–120 sec rest</div>
  <div class="exercise-actions"><button class="primary" onclick="toggleExerciseDemo(this)">How to do it</button></div>
- <div class="demo-panel" hidden><b>Movement guide</b><ol>${exerciseSteps(x.name).map(s=>`<li>${s}</li>`).join('')}</ol><small>Start with a manageable load. Use a spotter for heavy lifts. Stop if you feel sharp pain.</small></div>
+ <div class="demo-panel" hidden><b>How to perform</b><div class="four-step-guide"><div><b>1. START</b><span>Set your body and equipment safely.</span></div><div><b>2. MOVE</b><span>${exerciseSteps(x.name)[1]||'Move slowly with control.'}</span></div><div><b>3. FINISH</b><span>${exerciseSteps(x.name)[2]||'Return slowly to the start.'}</span></div><div><b>4. CHECK</b><span>Keep the target muscles engaged; avoid pain or momentum.</span></div></div><ol>${exerciseSteps(x.name).map(s=>`<li>${s}</li>`).join('')}</ol><small>Use a manageable difficulty. Stop if you feel sharp pain. Ask a qualified coach to check unfamiliar heavy lifts.</small></div>
  </div></article>`).join('')+'</div>'+(a.length?`<p class="muted">${a.length} exercises shown</p>`:'<p class="muted">No matching exercises.</p>');
 }
 function toggleExerciseDemo(button){const panel=button.closest('.exercise-info').querySelector('.demo-panel');panel.hidden=!panel.hidden;button.textContent=panel.hidden?'How to do it':'Hide guide'}
