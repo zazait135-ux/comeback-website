@@ -140,6 +140,7 @@ function exerciseSteps(name){
 }
 function renderExercises(){
  let g=$('body').value,p=$('place').value,q=$('search').value.toLowerCase();
+ const bakiPlan=$('bakiGymPlan'); if(bakiPlan) bakiPlan.style.display=(p==='Home'?'none':'block');
  let a=exercises.filter(x=>(!g||x.group===g)&&(!p||(p==='Home'?x.place!=='Gym':true))&&(x.name.toLowerCase().includes(q)||x.group.toLowerCase().includes(q)));
  $('exerciseList').innerHTML='<div class="exercise-grid">'+a.map(x=>`<article class="exercise-card">
  <div class="exercise-art">${muscleSvg(x.group)}</div><div class="exercise-info">
