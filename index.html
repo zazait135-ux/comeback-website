@@ -25,28 +25,6 @@ input.field,textarea.field{width:100%;margin:5px 0}select.field{cursor:pointer;w
 label{display:block;margin:6px 0}textarea{min-height:80px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);overflow:auto}nav{display:flex;width:max-content}nav button{white-space:nowrap}main{padding:13px}}
 
-/* COMEBACK workout visual guide */
-.exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px;margin-top:14px}
-.exercise-card{background:#111119;border:1px solid #343442;border-radius:13px;overflow:hidden;min-width:0}
-.exercise-art{height:190px;background:radial-gradient(ellipse at 50% 45%,#29202a,#101018 72%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.exercise-art svg{height:180px;width:100%;max-width:260px}
-.exercise-art .body-figure{transform-origin:50% 85%;animation:athleteBreath 2.4s ease-in-out infinite}
-.exercise-art .target{fill:#f02e43;stroke:#ff7580;stroke-width:1.2;filter:drop-shadow(0 0 5px #ed2939)}
-.exercise-art .body-base{fill:#25252f;stroke:#777784;stroke-width:1.3}
-.exercise-art .joint{fill:#171720;stroke:#8b8b98;stroke-width:1.2}
-@keyframes athleteBreath{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.012)}}
-.exercise-info{padding:12px}
-.exercise-info h4{margin:0 0 5px;font-size:15px}
-.exercise-info .muted{font-size:12px}
-.exercise-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.exercise-actions button{font-size:12px}
-.demo-panel{margin-top:10px;padding:12px;border:1px solid #49303a;border-radius:10px;background:#1a1118}
-.demo-panel ol{padding-left:20px;margin:7px 0}
-.demo-panel li{margin:5px 0}
-.target-key{font-size:11px;color:#ff6978;margin-top:5px}
-@media(max-width:520px){.exercise-grid{grid-template-columns:1fr 1fr;gap:8px}.exercise-art{height:150px}.exercise-art svg{height:145px}.exercise-info{padding:9px}.exercise-info h4{font-size:13px}}
-
-
 .four-step-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .four-step-guide>div{border:1px solid #444;background:#17171e;border-radius:8px;padding:9px;min-height:66px}
 .four-step-guide b{display:block;color:#f04455;font-size:11px;margin-bottom:4px}
@@ -61,10 +39,11 @@ label{display:block;margin:6px 0}textarea{min-height:80px}
 </nav></aside><main>
 <section id="dashboard" class="page active"><div class="hero"><span class="pill">90-DAY CHALLENGE</span><h1>Build your <span class="red">COMEBACK.</span></h1><p>Train your body, sharpen your mind, build skills, manage money and make progress every day.</p><button class="primary" onclick="show('workouts')">Start training</button></div>
 <div class="grid"><div class="card">Workout sessions<div class="metric" id="dWorkout">0</div></div><div class="card">Study minutes<div class="metric" id="dStudy">0</div></div><div class="card">Tasks completed<div class="metric" id="dTasks">0</div></div><div class="card">Challenge day<div class="metric" id="dDay">1 / 90</div><div class="bar"><span id="dBar" style="width:1%"></span></div></div></div><div class="card"><h3>Today's reminder</h3>Consistency beats intensity. Train smart, study with focus and recover properly.</div></section>
-<section id="workouts" class="page"><div class="hero"><span class="pill">ADVANCED • HOME + GYM</span><h1>90-Day Athletic Body + Stamina</h1><p>Days 1–30 Foundation & Conditioning • Days 31–60 Strength & Power • Days 61–90 Performance. Warm up 5–10 minutes, cool down and recover.</p><div class="row"><button class="primary" onclick="logWorkout()">Log today's workout</button><button onclick="startRest()">60-second rest timer</button><b id="rest" class="red"></b></div></div>
-<div class="card" id="bakiGymPlan"><div class="row" style="justify-content:space-between"><div><span class="pill">GYM SECTION • 12-WEEK PLAN</span><h3 style="margin-top:8px">Baki Hanma Gym Workout Plan</h3><p class="muted">The exact workout chart you provided. Open the image to view it larger.</p></div><button class="primary" onclick="window.open('baki-hanma-workout-plan.jfif','_blank')">View full image</button></div><a href="baki-hanma-workout-plan.jfif" target="_blank" rel="noopener"><img src="baki-hanma-workout-plan.jfif" alt="Baki Hanma 7-day gym workout plan" style="display:block;width:100%;max-width:760px;height:auto;margin:12px auto;border:1px solid #49303a;border-radius:12px"></a><small class="muted">6 training days • 1 rest day • Advanced. Use appropriate weights and recovery; adjust if needed.</small></div>
-<div class="card"><h3>COMEBACK weekly split (Home + Gym)</h3><div class="grid" id="split"></div></div>
-<div class="card"><h3>Exercise library</h3><div class="row"><select class="field" id="body" onchange="renderExercises()"><option value="">All muscle groups</option></select><select class="field" id="place" onchange="renderExercises()"><option value="">All exercises</option><option>Home</option><option>Gym</option></select><input class="field" id="search" placeholder="Search exercise or muscle" oninput="renderExercises()"></div><div id="exerciseList"></div><small class="muted">Home and Gym lists are separate. Each exercise has its own movement instructions; red marks the main muscle group. Four chest-press exercises have individual demonstration images. Other exercises still use the anatomy guide and written steps; their images will be added separately.</small></div></section>
+<section id="workouts" class="page">
+<div class="hero"><span class="pill">ADVANCED • HOME + GYM</span><h1>90-Day Athletic Body + Stamina</h1><p>Choose your training location and follow its original Baki workout poster. Warm up 5–10 minutes, cool down and recover.</p><div class="row"><button class="primary" onclick="logWorkout()">Log today's workout</button><button onclick="startRest()">60-second rest timer</button><b id="rest" class="red"></b></div></div>
+<div class="card" id="bakiHomePlan"><div><span class="pill">HOME SECTION • CALISTHENICS</span><h3 style="margin-top:8px">Baki Hanma Home Workout Plan</h3><p class="muted">Original home bodyweight routine poster.</p></div><a href="baki-hanma-home-poster.webp" target="_blank" rel="noopener"><img src="baki-hanma-home-poster.webp" alt="Original Baki Hanma calisthenics home workout poster" style="display:block;width:100%;max-width:760px;height:auto;margin:12px auto;border:1px solid #49303a;border-radius:12px"></a><small class="muted">Bodyweight and calisthenics routine • follow the poster for sets and reps.</small></div>
+<div class="card" id="bakiGymPlan"><div><span class="pill">GYM SECTION • 12-WEEK PLAN</span><h3 style="margin-top:8px">Baki Hanma Gym Workout Plan</h3><p class="muted">Original gym workout poster, unchanged.</p></div><a href="baki-hanma-gym-poster.webp" target="_blank" rel="noopener"><img src="baki-hanma-gym-poster.webp" alt="Original Baki Hanma gym workout plan poster" style="display:block;width:100%;max-width:760px;height:auto;margin:12px auto;border:1px solid #49303a;border-radius:12px"></a><small class="muted">6 training days • 1 rest day • Advanced. Use appropriate weights and recovery; adjust if needed.</small></div>
+</section>
 <section id="study" class="page"><h1>Study Centre</h1><div class="grid"><div class="card"><h3>Focus timer</h3><select class="field" id="studyMinutes"><option>15</option><option selected>25</option><option>30</option><option>45</option><option>60</option></select><div class="timer" id="clock">25:00</div><button class="primary" onclick="studyStart()">Start</button> <button onclick="studyPause()">Pause</button> <button onclick="studyReset()">Reset</button></div><div class="card"><h3>Study goal</h3><input class="field" id="studyGoal" placeholder="e.g. Complete chapter 3"><button onclick="saveStudyGoal()">Save</button><p id="studyGoalShow"></p></div></div><div class="card"><h3>Learning log</h3><input class="field" id="studyNote" placeholder="What did you learn?"><button onclick="addStudy()">Add entry</button><div id="studyNotes"></div></div></section>
 <section id="planner" class="page"><h1>My Planner</h1><div class="card"><input class="field" type="date" id="planDate"><input class="field" id="planText" placeholder="Plan / appointment"><button class="primary" onclick="addPlan()">Add plan</button><div id="plans"></div></div></section>
 <section id="todo" class="page"><h1>To-do List</h1><div class="card"><input class="field" id="todoText" placeholder="Add a task"><button class="primary" onclick="addTodo()">Add task</button><div id="todos"></div></div></section>
@@ -85,98 +64,7 @@ function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.togg
 $('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)show(b.dataset.page)});
 const split=[['Monday','Chest • Shoulders • Triceps • Core'],['Tuesday','Back • Biceps • Aerobic conditioning'],['Wednesday','Legs • Glutes • Calves'],['Thursday','Speed • Agility • Full-body power'],['Friday','Upper-body strength • Core'],['Saturday','Conditioning • Stamina'],['Sunday','Rest • Recovery • Mobility']];
 $('split').innerHTML=split.map(x=>`<div class="item"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('');
-const library={
-'Chest':['Push-up','Wide Push-up','Close-grip Push-up','Decline Push-up','Incline Push-up','Diamond Push-up','Archer Push-up','Pike Push-up','Bench Press','Incline Bench Press','Decline Bench Press','Dumbbell Chest Press','Incline Dumbbell Press','Dumbbell Fly','Cable Fly','Pec Deck','Dips'],
-'Back':['Pull-up','Chin-up','Wide-grip Pull-up','Lat Pulldown','Seated Cable Row','Bent-over Row','Barbell Row','Dumbbell Row','Chest-supported Row','T-bar Row','Inverted Row','Straight-arm Pulldown','Face Pull','Deadlift','Rack Pull','Back Extension'],
-'Shoulders':['Overhead Press','Dumbbell Shoulder Press','Arnold Press','Lateral Raise','Front Raise','Rear Delt Fly','Reverse Pec Deck','Upright Row','Handstand Push-up','Y Raise','Pike Push-up'],
-'Biceps':['Biceps Curl','Dumbbell Curl','Hammer Curl','Preacher Curl','Concentration Curl','Incline Curl','Cable Curl','EZ-bar Curl','Reverse Curl','Chin-up'],
-'Triceps':['Triceps Pushdown','Overhead Triceps Extension','Skull Crusher','Close-grip Bench Press','Bench Dip','Parallel Bar Dip','Diamond Push-up','Kickback'],
-'Forearms & Traps':['Wrist Curl','Reverse Wrist Curl','Farmer Carry','Dead Hang','Plate Pinch','Barbell Shrug','Dumbbell Shrug','Trap Raise'],
-'Core & Abs':['Plank','Side Plank','Crunch','Reverse Crunch','Sit-up','Hanging Knee Raise','Hanging Leg Raise','Dead Bug','Bird Dog','Hollow Hold','Ab Wheel Rollout','Russian Twist','Mountain Climber','Pallof Press','Cable Woodchop','Back Extension'],
-'Quads':['Bodyweight Squat','Goblet Squat','Barbell Back Squat','Front Squat','Hack Squat','Leg Press','Leg Extension','Bulgarian Split Squat','Walking Lunge','Reverse Lunge','Step-up','Wall Sit'],
-'Hamstrings & Glutes':['Romanian Deadlift','Stiff-leg Deadlift','Leg Curl','Nordic Curl','Hip Thrust','Glute Bridge','Single-leg Glute Bridge','Good Morning','Cable Pull-through','Glute Kickback'],
-'Calves':['Standing Calf Raise','Seated Calf Raise','Single-leg Calf Raise','Donkey Calf Raise','Tibialis Raise'],
-'Adductors & Abductors':['Copenhagen Plank','Adductor Machine','Lateral Lunge','Cable Hip Adduction','Hip Abduction Machine','Clamshell','Banded Lateral Walk'],
-'Conditioning & Athletic':['Jogging','Sprint','High Knees','Jump Rope','Burpee','Jump Squat','Box Jump','Broad Jump','Skater Jump','Pogo Jump','Shuttle Run','Lateral Shuffle','Agility Ladder','Bear Crawl','Sled Push','Battle Ropes','Cycling','Rowing','Swimming','Stair Climb'],
-'Mobility & Recovery':['World Greatest Stretch','Hip Flexor Stretch','Hamstring Stretch','Quad Stretch','Calf Stretch','Thoracic Rotation','Shoulder Dislocates','Ankle Mobility Drill','Cat-Cow','Child’s Pose','Foam Rolling']
-};
-Object.keys(library).forEach(g=>$('body').add(new Option(g,g)));
-// Separate libraries: Home uses bodyweight/basic household-load movements;
- // Gym uses barbell, dumbbell, cable, machine and gym-station movements.
-const gym=/barbell|dumbbell|cable|machine|pec deck|lat pulldown|leg press|leg extension|leg curl|hack squat|t-bar|rack pull|smith|sled|battle ropes|preacher|ab wheel|weighted|bench press|chest-supported|seated row|overhead press|farmer's walk|kettlebell|trap bar|plate-loaded/i;
-const home=/push-up|plank|crunch|sit-up|bridge|dead bug|bird dog|mountain climber|burpee|jump|lunge|squat|stretch|crawl|high knees|run|jog|calf raise|pull-up|chin-up|superman|wall sit|step-up|hollow hold|russian twist|nordic curl|clamshell|pike push-up|arm circle|shadow boxing|backpack|single-leg/i;
-let exercises=[];
-Object.entries(library).forEach(([group,list])=>list.forEach(name=>{
- const isGym=gym.test(name), isHome=home.test(name);
- if(isGym) exercises.push({group,name,place:'Gym'});
- else if(isHome) exercises.push({group,name,place:'Home'});
-}));
-
-function muscleSvg(group){
- const shapes={
- 'Chest':'<path class="target" d="M82 48 Q100 36 118 48 L116 65 Q100 73 84 65Z"/>',
- 'Back':'<path class="target" d="M82 45 Q100 37 118 45 L115 78 Q100 86 85 78Z"/>',
- 'Shoulders':'<ellipse class="target" cx="78" cy="45" rx="10" ry="9"/><ellipse class="target" cx="122" cy="45" rx="10" ry="9"/>',
- 'Biceps':'<path class="target" d="M68 53 Q59 59 65 78 L74 76 79 56Z"/><path class="target" d="M132 53 Q141 59 135 78 L126 76 121 56Z"/>',
- 'Triceps':'<path class="target" d="M65 55 Q57 64 64 81 L73 77 76 56Z"/><path class="target" d="M135 55 Q143 64 136 81 L127 77 124 56Z"/>',
- 'Forearms & Traps':'<path class="target" d="M63 79 L70 79 77 111 68 113Z"/><path class="target" d="M137 79 L130 79 123 111 132 113Z"/><path class="target" d="M86 37 L100 29 114 37 108 48 92 48Z"/>',
- 'Core & Abs':'<path class="target" d="M88 69 L112 69 110 108 90 108Z"/>',
- 'Quads':'<path class="target" d="M83 112 L98 112 96 158 82 158Z"/><path class="target" d="M102 112 L117 112 118 158 104 158Z"/>',
- 'Hamstrings & Glutes':'<ellipse class="target" cx="90" cy="111" rx="11" ry="12"/><ellipse class="target" cx="110" cy="111" rx="11" ry="12"/><path class="target" d="M83 122 L97 122 95 157 82 157Z"/><path class="target" d="M103 122 L117 122 118 157 105 157Z"/>',
- 'Calves':'<path class="target" d="M83 157 L96 157 94 184 84 184Z"/><path class="target" d="M104 157 L117 157 116 184 106 184Z"/>',
- 'Adductors & Abductors':'<path class="target" d="M94 116 L106 116 104 153 96 153Z"/><ellipse class="target" cx="81" cy="119" rx="8" ry="12"/><ellipse class="target" cx="119" cy="119" rx="8" ry="12"/>',
- 'Conditioning & Athletic':'<path class="target" d="M82 48 Q100 36 118 48 L116 65 Q100 73 84 65Z"/><path class="target" d="M83 112 L98 112 96 158 82 158Z"/><path class="target" d="M102 112 L117 112 118 158 104 158Z"/>',
- 'Mobility & Recovery':'<path class="target" d="M82 48 Q100 36 118 48 L116 65 Q100 73 84 65Z"/><path class="target" d="M88 69 L112 69 110 108 90 108Z"/>'
- };
- const base=`<g class="body-figure">
- <circle class="body-base" cx="100" cy="20" r="12"/>
- <path class="body-base" d="M88 34 Q100 29 112 34 L120 45 116 69 112 108 88 108 84 69 80 45Z"/>
- <path class="body-base" d="M80 43 Q69 43 65 54 L54 91 Q52 98 59 100 L66 96 77 67 86 55Z"/>
- <path class="body-base" d="M120 43 Q131 43 135 54 L146 91 Q148 98 141 100 L134 96 123 67 114 55Z"/>
- <path class="body-base" d="M88 105 L99 105 96 159 88 159 80 119Z M101 105 L112 105 120 119 112 159 104 159Z"/>
- <path class="body-base" d="M88 157 L97 157 96 185 84 185Z M103 157 L112 157 116 185 104 185Z"/>
- ${shapes[group]||shapes['Conditioning & Athletic']}</g>`;
- return `<svg viewBox="35 0 130 194" role="img" aria-label="${group} muscle group highlighted">${base}</svg>`;
-}
-function exerciseTarget(group){
- const map={'Chest':'Chest','Back':'Back','Shoulders':'Shoulders','Biceps':'Biceps','Triceps':'Triceps','Forearms & Traps':'Forearms and traps','Core & Abs':'Abdominals and trunk','Quads':'Quadriceps','Hamstrings & Glutes':'Hamstrings and glutes','Calves':'Calves','Adductors & Abductors':'Inner and outer thighs','Conditioning & Athletic':'Full body','Mobility & Recovery':'Mobility and supporting muscles'};
- return map[group]||group;
-}
-function exerciseSteps(name){
- const n=name.toLowerCase();
- if(/push-up/.test(n)) return ['Start in a strong plank with hands just wider than shoulders.','Lower your chest under control while keeping your body straight.','Push the floor away until your arms extend; do not let your hips sag.'];
- if(/squat|leg press/.test(n)) return ['Set feet around shoulder width and brace your trunk.','Bend hips and knees, tracking knees in line with toes.','Drive through the whole foot to stand; avoid bouncing.'];
- if(/curl/.test(n)) return ['Keep elbows close to your sides and shoulders relaxed.','Curl the resistance without swinging your torso.','Lower slowly to the starting position.'];
- if(/row|pulldown|pull-up|chin-up/.test(n)) return ['Set your shoulders down and brace your trunk.','Pull elbows toward your ribs without jerking.','Return slowly and keep control through the full range.'];
- if(/plank/.test(n)) return ['Place elbows under shoulders and brace your abdomen.','Keep head, hips and heels in one straight line.','Breathe steadily; stop when your lower back begins to sag.'];
- if(/deadlift|romanian/.test(n)) return ['Keep the load close and brace your trunk.','Hinge at the hips while keeping your spine neutral.','Drive hips forward to stand; keep the load close.'];
- if(/lunge|split squat/.test(n)) return ['Stand tall with feet hip-width apart.','Step into a stable stance and lower under control.','Push through the front foot to return; keep the knee aligned.'];
- return ['Set up in a stable position and brace your trunk.','Move through a comfortable, controlled range without momentum.','Return slowly to the start and keep breathing. Stop for sharp pain.'];
-}
-function exerciseImage(name){
- const images={
-  'Bench Press':'exercise-images/bench-press.webp',
-  'Incline Bench Press':'exercise-images/incline-bench-press.webp',
-  'Decline Bench Press':'exercise-images/decline-bench-press.gif',
-  'Dumbbell Chest Press':'exercise-images/dumbbell-chest-press.webp'
- };
- return images[name]||'';
-}
-function renderExercises(){
- let g=$('body').value,p=$('place').value,q=$('search').value.toLowerCase();
- const bakiPlan=$('bakiGymPlan'); if(bakiPlan) bakiPlan.style.display=(p==='Home'?'none':'block');
- let a=exercises.filter(x=>(!g||x.group===g)&&(!p||x.place===p)&&(x.name.toLowerCase().includes(q)||x.group.toLowerCase().includes(q)));
- $('exerciseList').innerHTML='<div class="exercise-grid">'+a.map(x=>`<article class="exercise-card">
- <div class="exercise-art">${exerciseImage(x.name) ? `<img class="exercise-photo" src="${exerciseImage(x.name)}" alt="${x.name} demonstration: start position, movement, target muscles and form tips" loading="lazy">` : muscleSvg(x.group)}</div><div class="exercise-info">
- <h4>${x.name}</h4><span class="pill">${x.group} • ${x.place}</span><div class="target-key">RED TARGET: ${exerciseTarget(x.group)}</div>
- <div class="muted">${x.place==='Home'?'No gym machines required • bodyweight/basic home setup':'Gym equipment exercise'} • 2–4 sets • 6–15 reps • 60–120 sec rest</div>
- <div class="exercise-actions"><button class="primary" onclick="toggleExerciseDemo(this)">How to do it</button></div>
- <div class="demo-panel" hidden><b>How to perform</b><div class="four-step-guide"><div><b>1. START</b><span>Set your body and equipment safely.</span></div><div><b>2. MOVE</b><span>${exerciseSteps(x.name)[1]||'Move slowly with control.'}</span></div><div><b>3. FINISH</b><span>${exerciseSteps(x.name)[2]||'Return slowly to the start.'}</span></div><div><b>4. CHECK</b><span>Keep the target muscles engaged; avoid pain or momentum.</span></div></div><ol>${exerciseSteps(x.name).map(s=>`<li>${s}</li>`).join('')}</ol><small>Use a manageable difficulty. Stop if you feel sharp pain. Ask a qualified coach to check unfamiliar heavy lifts.</small></div>
- </div></article>`).join('')+'</div>'+(a.length?`<p class="muted">${a.length} exercises shown</p>`:'<p class="muted">No matching exercises.</p>');
-}
-function toggleExerciseDemo(button){const panel=button.closest('.exercise-info').querySelector('.demo-panel');panel.hidden=!panel.hidden;button.textContent=panel.hidden?'How to do it':'Hide guide'}
-
-renderExercises();
+/* Individual exercise library removed: workouts are displayed as the two original posters. */
 function dashboard(){let done=db.tasks.filter(t=>t.done).length;$('dWorkout').textContent=db.workouts;$('dStudy').textContent=db.study;$('dTasks').textContent=done;let s=db.profile.startDate?new Date(db.profile.startDate+'T00:00:00'):new Date();let day=Math.max(1,Math.min(90,Math.floor((new Date()-s)/86400000)+1));$('dDay').textContent=day+' / 90';$('dBar').style.width=(day/90*100)+'%';$('pWorkout').textContent=db.workouts;$('pStudy').textContent=db.study;$('pTasks').textContent=done}
 function logWorkout(){db.workouts++;save();alert('Workout saved. Recover well!')}
 let restInt;function startRest(){let n=60;clearInterval(restInt);$('rest').textContent='60s';restInt=setInterval(()=>{n--;$('rest').textContent=n>0?n+'s':'Rest complete';if(n<=0)clearInterval(restInt)},1000)}
